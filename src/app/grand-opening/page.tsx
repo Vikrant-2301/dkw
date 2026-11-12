@@ -1,51 +1,18 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import confetti from 'canvas-confetti';
 import './grand-opening.css';
 import {
-  FiArrowDownRight,
   FiArrowUpRight,
-  FiCalendar,
-  FiClock,
+  FiStar,
   FiMapPin,
+  FiClock,
   FiPhone,
   FiNavigation,
-  FiStar,
   FiCheckCircle,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
-
-const OPENING_DATE = new Date('2026-11-01T09:00:00+05:30');
-
-function getTimeLeft() {
-  const difference = OPENING_DATE.getTime() - Date.now();
-
-  if (difference <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, isOpen: true };
-  }
-
-  return {
-    days: Math.floor(difference / 86400000),
-    hours: Math.floor((difference % 86400000) / 3600000),
-    minutes: Math.floor((difference % 3600000) / 60000),
-    seconds: Math.floor((difference % 60000) / 1000),
-    isOpen: false,
-  };
-}
-
-function useOpeningCountdown() {
-  const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, isOpen: false });
-
-  useEffect(() => {
-    setTime(getTimeLeft());
-    const interval = window.setInterval(() => setTime(getTimeLeft()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  return time;
-}
 
 const products = [
   {
@@ -134,96 +101,8 @@ function DecorativeCorners() {
 }
 
 export default function GrandOpeningPage() {
-  const { days, hours, minutes, seconds, isOpen } = useOpeningCountdown();
-
-  // Client hydration check to prevent any FOUC on SSR
-  const [mounted, setMounted] = useState(false);
-  const [showInvitation, setShowInvitation] = useState(true);
-  const [closingInvitation, setClosingInvitation] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const triggerConfetti = useCallback(() => {
-    try {
-      const colors = ['#f4a51c', '#ffd86b', '#e7a61c', '#8c2425', '#fff5dc'];
-      confetti({
-        particleCount: 75,
-        spread: 85,
-        origin: { y: 0.6, x: 0.5 },
-        colors,
-        zIndex: 10002,
-      });
-    } catch {
-      // Graceful fallback
-    }
-  }, []);
-
-  const closeInvitation = useCallback(() => {
-    if (closingInvitation) return;
-    setClosingInvitation(true);
-    triggerConfetti();
-    window.setTimeout(() => setShowInvitation(false), 850);
-  }, [closingInvitation, triggerConfetti]);
-
-  useEffect(() => {
-    if (!showInvitation || !mounted) return;
-    const timer = window.setTimeout(closeInvitation, 4200);
-    return () => window.clearTimeout(timer);
-  }, [showInvitation, mounted, closeInvitation]);
-
   return (
     <main className="dkw-page">
-      {/* ============================================================
-          GRAND OPENING INTRO ANIMATION (HYDRATION-SAFE OVERLAY)
-          ============================================================ */}
-      {mounted && showInvitation && (
-        <div
-          className={`dkw-intro-overlay ${closingInvitation ? 'is-leaving' : ''}`}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            display: 'grid',
-            placeItems: 'center',
-            backgroundColor: '#1f0609',
-            color: '#fff0c7',
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Grand opening invitation preview"
-        >
-          <div className="dkw-intro-curtain" />
-
-          <div className="dkw-intro-content">
-            <div className="dkw-intro-seal">
-              <Image src="/logo.png" alt="Delhi Kolhu Wale" width={104} height={104} priority />
-            </div>
-
-            <div className="dkw-intro-kicker">Special Invitation · Grand Opening</div>
-
-            <h2 className="dkw-intro-title">
-              दिल्ली कोल्हू वाले
-              <span>भव्य शुभारंभ</span>
-            </h2>
-
-            <p className="dkw-intro-copy">
-              शुद्धता और परंपरा के इस पावन अवसर पर आपका हार्दिक स्वागत है।
-              आइए, हमारे नए आउटलेट के शुभारंभ का हिस्सा बनिए।
-            </p>
-
-            <div className="dkw-intro-date">
-              <span>1 November 2026 · रविवार सुबह 9 बजे से</span>
-            </div>
-
-            <button className="dkw-intro-open" onClick={closeInvitation}>
-              ✦ निमंत्रण स्वीकार करें / Enter Grand Opening ✦
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* ============================================================
           TOP ANNOUNCEMENT RIBBON
           ============================================================ */}
@@ -269,7 +148,7 @@ export default function GrandOpeningPage() {
           </div>
 
           <a className="dkw-nav-pill" href="#visit">
-            VISIT OUR NEW OUTLET ↗
+            VISIT OUR STORE ↗
           </a>
         </header>
 
@@ -279,19 +158,18 @@ export default function GrandOpeningPage() {
           <div className="dkw-hero-copy">
             <div className="dkw-eyebrow">
               <FiStar />
-              <span>आप सादर आमंत्रित हैं · Grand Opening</span>
+              <span>हमारा नया स्टोर अब आपका स्वागत कर रहा है</span>
               <FiStar />
             </div>
 
             <h1>
               परंपरा का स्वाद,
               <br />
-              <em>अब आपके और करीब।</em>
+              <em>अब आपके अपने शहर में।</em>
             </h1>
 
             <p className="dkw-hero-description">
-              दिल्ली कोल्हू वाले के नए आउटलेट के शुभारंभ पर आपका हार्दिक स्वागत है।
-              आइए, <strong>शुद्ध तेल और देसी घी</strong> के स्वाद और भरोसे का उत्सव साथ मनाएँ।
+              हमारे नए कृष्णा नगर स्टोर का नया सफ़र हो चुका है। अब आइए और अपने सामने तैयार होने वाले <strong>शुद्ध तेल और देसी घी</strong> की पारंपरिक गुणवत्ता का अनुभव कीजिए।
             </p>
 
             <div className="dkw-hero-actions">
@@ -300,7 +178,7 @@ export default function GrandOpeningPage() {
               </a>
               <a
                 className="dkw-btn dkw-btn-outline"
-                href="https://wa.me/919599207645?text=Hello%20DKW%2C%20I%20want%20to%20visit%20your%20new%20outlet%20grand%20opening%20on%201st%20November!"
+                href="https://wa.me/919599207645?text=Hello%20DKW%2C%20I%20would%20like%20to%20visit%20your%20Krishna%20Nagar%20store."
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -315,8 +193,8 @@ export default function GrandOpeningPage() {
             </div>
           </div>
 
-          {/* Right Column: Grand Opening Royal Invitation Card */}
-          <div className="dkw-invitation" aria-label="Grand opening invitation card">
+          {/* Right Column: Now Open Royal Invitation Card */}
+          <div className="dkw-invitation" aria-label="Online ordering coming soon">
             <div className="dkw-invitation-inner">
               {/* Thematic Asset 2: Droplet Watermark Accent */}
               <Image
@@ -331,22 +209,22 @@ export default function GrandOpeningPage() {
                 <FloralMark className="dkw-card-flower" />
               </div>
 
-              <div className="dkw-card-overline">Delhi Kolhu Wale invites you</div>
+              <div className="dkw-card-overline">A new beginning, rooted in tradition</div>
               <div className="dkw-card-title">
-                शुभारंभ
-                <span>मंगलमय हो</span>
+                ऑनलाइन ऑर्डर
+                <span>जल्द शुरू होंगे</span>
               </div>
               <div className="dkw-card-rule"><span>✦</span></div>
-              <div className="dkw-card-date">1 November 2026</div>
-              <div className="dkw-card-time">SUNDAY · 9:00 AM ONWARDS</div>
+              <div className="dkw-card-date">Online Ordering</div>
+              <div className="dkw-card-time">COMING SOON</div>
               <div className="dkw-card-address">
-                A1/10, Near Chhachi Building,<br />
-                Main Road, Krishna Nagar,<br />
-                Delhi – 110051
+                तब तक हमारे स्टोर पर पधारें और<br />
+                अपने पसंदीदा तेल व देसी घी का<br />
+                अनुभव करें।
               </div>
               <div className="dkw-card-seal">
-                शुभ
-                <span>आरंभ</span>
+                आपका
+                <span>स्वागत है</span>
                 ✦ ✦ ✦
               </div>
             </div>
@@ -456,39 +334,42 @@ export default function GrandOpeningPage() {
       </section>
 
       {/* ============================================================
-          COUNTDOWN SECTION
+          ONLINE ORDERS ANNOUNCEMENT
           ============================================================ */}
-      <section className="dkw-section dkw-countdown-section" id="countdown">
+      <section className="dkw-section dkw-countdown-section" id="online-orders">
         <div className="dkw-section-inner dkw-countdown-layout">
           <div>
-            <div className="dkw-section-kicker">Mark your calendar</div>
+            <div className="dkw-section-kicker">A little more time</div>
             <h2 className="dkw-section-heading">
-              {isOpen ? 'हमारा नया आउटलेट खुल चुका है!' : 'उद्घाटन में अब कितना समय बाकी है?'}
+              ऑनलाइन ऑर्डरिंग जल्द शुरू होगी।
             </h2>
             <p className="dkw-section-intro">
-              1 नवंबर 2026, सुबह 9 बजे से — कृष्णा नगर, दिल्ली में हमारे नए आउटलेट पर
-              पधारें। हमें आपकी प्रतीक्षा रहेगी।
+              हम आपकी ऑनलाइन खरीदारी का अनुभव तैयार कर रहे हैं। बहुत जल्द आप
+              घर बैठे अपने पसंदीदा उत्पाद ऑर्डर कर सकेंगे।
             </p>
           </div>
-          <div>
-            <div className="dkw-countdown-boxes" aria-label="Countdown to grand opening">
-              {[
-                { value: days, label: 'Days / दिन' },
-                { value: hours, label: 'Hours / घंटे' },
-                { value: minutes, label: 'Minutes / मिनट' },
-                { value: seconds, label: 'Seconds / सेकंड' },
-              ].map((item) => (
-                <div className="dkw-time-box" key={item.label}>
-                  <div className="dkw-time-number" suppressHydrationWarning>
-                    {mounted ? String(item.value).padStart(2, '0') : '--'}
-                  </div>
-                  <div className="dkw-time-label">{item.label}</div>
-                </div>
-              ))}
+          <div
+            className="dkw-coming-soon-panel"
+            style={{
+              padding: 'clamp(26px, 4vw, 44px)',
+              border: '1px solid rgba(140, 36, 37, 0.18)',
+              borderRadius: '4px',
+              background: 'linear-gradient(145deg, #fffaf0 0%, #f4e8d2 100%)',
+              textAlign: 'center',
+              boxShadow: '0 18px 50px rgba(62, 29, 16, 0.08)',
+            }}
+          >
+            <div className="dkw-coming-soon-mark" style={{ width: 48, height: 48, margin: '0 auto 18px', color: '#8c2425' }}>
+              <FloralMark />
             </div>
-            <div className="dkw-countdown-note">
-              ✦ &nbsp; रविवार, 1 नवंबर 2026 · सुबह 9 बजे से &nbsp; ✦
+            <div className="dkw-section-kicker">Coming soon</div>
+            <div className="dkw-coming-soon-title" style={{ margin: '12px 0', fontSize: 'clamp(25px, 3vw, 38px)', fontFamily: 'inherit', fontWeight: 700, color: '#54221c' }}>
+              घर बैठे ऑर्डर करें।
             </div>
+            <p style={{ margin: '0 auto 22px', maxWidth: 360, lineHeight: 1.8, color: '#76584a' }}>
+              ऑनलाइन ऑर्डरिंग जल्द शुरू होगी। तब तक कृष्णा नगर स्थित हमारे स्टोर पर ज़रूर पधारें।
+            </p>
+            <a className="dkw-btn dkw-btn-gold" href="#visit">VISIT OUR STORE <FiArrowUpRight /></a>
           </div>
         </div>
       </section>
@@ -501,25 +382,25 @@ export default function GrandOpeningPage() {
           <div className="dkw-section-kicker">Come say hello</div>
           <h2 className="dkw-section-heading">रास्ता आपके दिल से,<br />मिलते हैं कृष्णा नगर में।</h2>
           <p className="dkw-section-intro">
-            उद्घाटन के दिन हमसे मिलने आइए। नीचे दिए गए पते पर पहुँचें या दिशा-निर्देश
+            हमारे स्टोर पर पधारें। नीचे दिए गए पते पर पहुँचें या दिशा-निर्देश
             खोलकर अपनी यात्रा आसान बनाएँ।
           </p>
 
           <div className="dkw-visit-grid">
             <div className="dkw-visit-card">
-              <h3>आपका इंतज़ार रहेगा।</h3>
+              <h3>स्टोर पर आपका स्वागत है।</h3>
               <div className="dkw-detail-row">
-                <div className="dkw-detail-icon"><FiCalendar /></div>
+                <div className="dkw-detail-icon"><FiCheckCircle /></div>
                 <div>
-                  <div className="dkw-detail-label">Grand opening</div>
-                  <div className="dkw-detail-value">Sunday, 1 November 2026</div>
+                  <div className="dkw-detail-label">Now welcoming visitors</div>
+                  <div className="dkw-detail-value">Our store is open</div>
                 </div>
               </div>
               <div className="dkw-detail-row">
                 <div className="dkw-detail-icon"><FiClock /></div>
                 <div>
-                  <div className="dkw-detail-label">Opening time</div>
-                  <div className="dkw-detail-value">9:00 AM onwards</div>
+                  <div className="dkw-detail-label">Store hours</div>
+                  <div className="dkw-detail-value">Daily · 9:00 AM – 11:00 PM</div>
                 </div>
               </div>
               <div className="dkw-detail-row">
@@ -564,7 +445,7 @@ export default function GrandOpeningPage() {
         <div style={{ width: '46px', height: '46px', margin: '0 auto 14px' }}>
           <FloralMark className="dkw-final-flower" />
         </div>
-        <h2>शुभारंभ में ज़रूर पधारें।</h2>
+        <h2>आज ही हमारे स्टोर पर पधारें।</h2>
         <p>
           आपका आना हमारे लिए खुशी की बात होगी। अपने परिवार के साथ आइए और
           दिल्ली कोल्हू वाले के नए सफ़र का हिस्सा बनिए।
@@ -573,7 +454,7 @@ export default function GrandOpeningPage() {
           <a className="dkw-btn dkw-btn-gold" href="tel:9599207645"><FiPhone /> +91 9599207645</a>
           <a
             className="dkw-btn dkw-btn-outline"
-            href="https://wa.me/919599207645?text=Hello%20DKW%2C%20I%20want%20to%20visit%20your%20new%20outlet%20grand%20opening%20on%201st%20November!"
+            href="https://wa.me/919599207645?text=Hello%20DKW%2C%20I%20would%20like%20to%20visit%20your%20Krishna%20Nagar%20store."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -588,7 +469,7 @@ export default function GrandOpeningPage() {
       <footer className="dkw-footer">
         <div className="dkw-footer-inner">
           <div><strong>DELHI KOLHU WALE</strong> · आँखों के सामने निकलता, भरोसे से बिकता है</div>
-          <div>Open Daily 9:00 AM – 11:00 PM · A1/10 Krishna Nagar, Delhi-110051</div>
+          <div>Visit us daily, 9:00 AM – 11:00 PM · A1/10 Krishna Nagar, Delhi-110051</div>
           <div>© {new Date().getFullYear()} Delhi Kolhu Wale. All rights reserved.</div>
         </div>
       </footer>
