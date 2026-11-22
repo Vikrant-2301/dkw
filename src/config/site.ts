@@ -1,0 +1,33 @@
+export const SITE_CONFIG = {
+  name: 'Delhi Kolhu Wale',
+  shortName: 'DKW',
+  tagline: '100% Pure Wood-Pressed & Cold-Pressed Oils & Bilona Ghee',
+  hindiTagline: 'आँखों के सामने निकलता, भरोसे से बिकता है',
+  establishedYear: '2024',
+  guaranteeText: '100% Pure, Unrefined & Lab-Tested · शुद्धता का पक्का वादा',
+  contact: {
+    phone: '+91 9599207645',
+    phoneSecondary: '+91 9599207645',
+    phoneRaw: '+919599207645',
+    whatsapp: '+91 9599207645',
+    whatsappRaw: '919599207645',
+    email: 'care@delhikolhuwale.com',
+    hours: '9:00 AM – 11:00 PM',
+    days: 'Monday – Sunday (All 7 Days Open)',
+  },
+  address: {
+    line1: 'A1/10, Near Chhachi Building',
+    line2: 'Main Road, Krishna Nagar',
+    city: 'Delhi',
+    pincode: '110051',
+    full: 'A1/10, Near Chhachi Building, Main Road, Krishna Nagar, Delhi – 110051',
+    mapUrl: 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7',
+  },
+  delivery: {
+    freeShippingThreshold: 799,
+    standardShippingFee: 80,
+    region: 'Delhi NCR & Pan India',
+    tagline: 'Free Home Delivery in Delhi NCR on orders above ₹799 (₹80 below ₹799)',
+    estimatedTime: 'Same-day or next-day delivery in Delhi NCR',
+  },
+};

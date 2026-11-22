@@ -163,6 +163,11 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/track" className="hover:text-amber-300 transition-colors text-amber-400 font-semibold">
+                    Track Order (ऑर्डर ट्रैक करें)
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="hover:text-amber-300 transition-colors">
                     About DKW (हमारे बारे में)
                   </Link>
@@ -170,6 +175,11 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link href="/contact" className="hover:text-amber-300 transition-colors">
                     Contact &amp; Store Visit
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/admin" className="hover:text-stone-300 transition-colors text-stone-500 text-[11px]">
+                    Admin Portal
                   </Link>
                 </li>
               </ul>

@@ -97,41 +97,45 @@ export default function ProductDetailPage() {
 
       {/* Main Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left Column: Image Gallery */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-md">
-            <Image
-              src={currentImage}
-              alt={product.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              priority
-            />
+        {/* Left Column: Image Gallery (Reduced, Balanced & Contained) */}
+        <div className="lg:col-span-5 space-y-4">
+          <div className="relative aspect-[4/5] max-h-[440px] w-full rounded-2xl overflow-hidden bg-stone-50/70 border border-stone-200/90 shadow-sm p-4 sm:p-6 flex items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center">
+              <Image
+                src={currentImage}
+                alt={product.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-contain drop-shadow-md"
+                priority
+              />
+            </div>
             {discountPercent > 0 && (
-              <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-red-600 text-white shadow-md">
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-600 text-white shadow-xs">
                 {discountPercent}% OFF
               </span>
             )}
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-stone-900 shadow-md">
+            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-stone-900 shadow-xs">
               {product.category === 'ghee' ? 'शुद्ध बिलोना घी' : 'कोल्हू व कच्ची घानी'}
             </div>
           </div>
 
           {/* Thumbnail Strip */}
           {allImages.length > 1 && (
-            <div className="flex gap-3 overflow-x-auto pb-1">
+            <div className="flex gap-2.5 overflow-x-auto pb-1">
               {allImages.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`w-20 h-20 rounded-2xl overflow-hidden relative border-2 transition-all flex-shrink-0 cursor-pointer ${
+                  className={`w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden relative border-2 transition-all flex-shrink-0 cursor-pointer bg-stone-50 p-1 flex items-center justify-center ${
                     activeImageIndex === idx
-                      ? 'border-amber-500 scale-102 shadow-md'
+                      ? 'border-amber-500 shadow-xs scale-105'
                       : 'border-stone-200 opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img} alt={`${product.name} view ${idx + 1}`} fill sizes="80px" className="object-cover" />
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <Image src={img} alt={`${product.name} view ${idx + 1}`} fill sizes="72px" className="object-contain" />
+                  </div>
                 </button>
               ))}
             </div>
@@ -152,7 +156,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Right Column: Details & Purchasing */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-7 space-y-6">
           <div>
             {/* Reviews Rating */}
             <div className="flex items-center gap-2 mb-2">

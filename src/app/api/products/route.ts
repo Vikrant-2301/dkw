@@ -1,0 +1,166 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getProductsCollection } from '@/lib/mongodb';
+import { PRODUCTS } from '@/data/products';
+import { Product } from '@/types';
+
+export const dynamic = 'force-dynamic';
+
+// In-memory store fallback so stock and pricing changes always persist in memory even if DB is unavailable
+let memoryProducts: Product[] = PRODUCTS.map((p) => ({
+  ...p,
+  inStock: p.inStock ?? true,
+  bestSeller: p.bestSeller ?? false,
+  isSpecialOffer: p.isSpecialOffer ?? false,
+  specialOffer: p.specialOffer || '',
+  volumes: p.volumes.map((v) => ({
+    ...v,
+    inStock: v.inStock ?? true,
+  })),
+}));
+
+export async function GET() {
+  try {
+    const productsCol = await getProductsCollection();
+    let dbProducts = (await productsCol.find({}).toArray()) as unknown as Product[];
+
+    // Auto-seed if database collection is empty
+    if (dbProducts.length === 0) {
+      console.log('Seeding products collection from PRODUCTS data...');
+      await productsCol.insertMany(
+        memoryProducts.map((p) => ({
+          ...p,
+          updatedAt: new Date(),
+        }))
+      );
+      dbProducts = (await productsCol.find({}).toArray()) as unknown as Product[];
+    }
+
+    if (Array.isArray(dbProducts) && dbProducts.length > 0) {
+      // Sync memory cache
+      memoryProducts = dbProducts.map((p) => ({
+        ...p,
+        inStock: p.inStock ?? true,
+        volumes: (p.volumes || []).map((v) => ({
+          ...v,
+          inStock: v.inStock ?? true,
+        })),
+      }));
+      return NextResponse.json({ success: true, products: dbProducts });
+    }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn('MongoDB unreachable or failed, serving in-memory products:', message);
+  }
+
+  return NextResponse.json({ success: true, products: memoryProducts, fallback: true });
+}
+
+export async function PUT(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const {
+      id,
+      action,
+      volumeSize,
+      name,
+      hindiName,
+      category,
+      shortDesc,
+      description,
+      image,
+      bottleImage,
+      showcaseImage,
+      price,
+      originalPrice,
+      inStock,
+      volumes,
+      bestSeller,
+      featured,
+      isSpecialOffer,
+      specialOffer,
+      specialDiscountPercent,
+    } = body;
+
+    if (!id) {
+      return NextResponse.json({ error: 'Product id is required' }, { status: 400 });
+    }
+
+    // Find current product in memory
+    const existingIndex = memoryProducts.findIndex((p) => p.id === id);
+    const existing = existingIndex > -1 ? memoryProducts[existingIndex] : PRODUCTS.find((p) => p.id === id);
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    const updatedProduct: Product = {
+      ...existing,
+      volumes: [...(existing.volumes || [])],
+    };
+
+    // Quick Action 1: Toggle whole product stock
+    if (action === 'toggle_product_stock') {
+      updatedProduct.inStock = !updatedProduct.inStock;
+    }
+    // Quick Action 2: Toggle specific volume stock
+    else if (action === 'toggle_volume_stock' && volumeSize) {
+      updatedProduct.volumes = updatedProduct.volumes.map((v) => {
+        if (v.size === volumeSize) {
+          return { ...v, inStock: v.inStock === undefined ? false : !v.inStock };
+        }
+        return v;
+      });
+      // If at least one volume is in stock, product is in stock
+      const hasAnyInStock = updatedProduct.volumes.some((v) => v.inStock !== false);
+      updatedProduct.inStock = hasAnyInStock;
+    }
+    // Full Edit Update
+    else {
+      if (name !== undefined) updatedProduct.name = name;
+      if (hindiName !== undefined) updatedProduct.hindiName = hindiName;
+      if (category !== undefined) updatedProduct.category = category;
+      if (shortDesc !== undefined) updatedProduct.shortDesc = shortDesc;
+      if (description !== undefined) updatedProduct.description = description;
+      if (image !== undefined) updatedProduct.image = image;
+      if (bottleImage !== undefined) updatedProduct.bottleImage = bottleImage;
+      if (showcaseImage !== undefined) updatedProduct.showcaseImage = showcaseImage;
+      if (price !== undefined) updatedProduct.price = Number(price);
+      if (originalPrice !== undefined) updatedProduct.originalPrice = Number(originalPrice);
+      if (inStock !== undefined) updatedProduct.inStock = Boolean(inStock);
+      if (bestSeller !== undefined) updatedProduct.bestSeller = Boolean(bestSeller);
+      if (featured !== undefined) updatedProduct.featured = Boolean(featured);
+      if (isSpecialOffer !== undefined) updatedProduct.isSpecialOffer = Boolean(isSpecialOffer);
+      if (specialOffer !== undefined) updatedProduct.specialOffer = specialOffer;
+      if (specialDiscountPercent !== undefined) updatedProduct.specialDiscountPercent = Number(specialDiscountPercent);
+      if (Array.isArray(volumes)) updatedProduct.volumes = volumes;
+    }
+
+    // Update memory cache
+    if (existingIndex > -1) {
+      memoryProducts[existingIndex] = updatedProduct;
+    } else {
+      memoryProducts.push(updatedProduct);
+    }
+
+    // Update MongoDB
+    try {
+      const productsCol = await getProductsCollection();
+      await productsCol.updateOne(
+        { id },
+        { $set: { ...updatedProduct, updatedAt: new Date() } },
+        { upsert: true }
+      );
+    } catch (dbErr) {
+      console.warn('Could not persist product to MongoDB, saved to memory:', dbErr);
+    }
+
+    return NextResponse.json({
+      success: true,
+      product: updatedProduct,
+      message: 'Product updated successfully',
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}

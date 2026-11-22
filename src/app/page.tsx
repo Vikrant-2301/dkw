@@ -160,15 +160,17 @@ export default function HomePage() {
               </div>
 
               <div className="relative rounded-2xl bg-white text-stone-900 p-5 shadow-2xl border border-amber-400/50 max-w-sm mx-auto">
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-stone-100 mb-3 border border-stone-200">
-                  <Image
-                    src={currentHeroProduct.image}
-                    alt={currentHeroProduct.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 384px"
-                    className="object-cover"
-                    priority
-                  />
+                <div className="relative h-60 sm:h-64 w-full rounded-xl overflow-hidden bg-stone-50/80 mb-3 border border-stone-200 p-3 flex items-center justify-center">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={currentHeroProduct.image}
+                      alt={currentHeroProduct.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 384px"
+                      className="object-contain drop-shadow-md"
+                      priority
+                    />
+                  </div>
                   <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-stone-950 shadow-xs">
                     <span>{currentHeroProduct.category === 'ghee' ? 'Clay-Pot Bilona Ghee' : 'Sortex Mustard • Wood & Cold Pressed'}</span>
                   </div>

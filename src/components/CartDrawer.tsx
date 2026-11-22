@@ -34,10 +34,10 @@ export const CartDrawer: React.FC = () => {
   const [inputCoupon, setInputCoupon] = useState('');
   const [couponStatus, setCouponStatus] = useState<{ success?: boolean; message?: string } | null>(null);
 
-  const handleApplyCoupon = (e: React.FormEvent) => {
+  const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputCoupon.trim()) return;
-    const res = applyCoupon(inputCoupon);
+    const res = await applyCoupon(inputCoupon);
     setCouponStatus(res);
   };
 
@@ -124,13 +124,13 @@ export const CartDrawer: React.FC = () => {
                   key={`${item.product.id}-${item.selectedVolume.size}`}
                   className="flex gap-4 p-3.5 rounded-xl border border-stone-100 hover:border-amber-200 transition-colors bg-white shadow-xs"
                 >
-                  <div className="w-18 h-18 rounded-lg overflow-hidden bg-stone-100 relative flex-shrink-0">
+                  <div className="w-16 h-20 rounded-lg overflow-hidden bg-stone-50 border border-stone-200 relative flex-shrink-0 p-1 flex items-center justify-center">
                     <Image
                       src={item.product.image}
                       alt={item.product.name}
                       fill
-                      sizes="72px"
-                      className="object-cover"
+                      sizes="64px"
+                      className="object-contain p-1"
                     />
                   </div>
 

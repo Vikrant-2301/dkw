@@ -7,9 +7,9 @@ import { ScrollToTop } from '@/components/ScrollToTop';
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isGrandOpening = pathname === '/grand-opening';
+  const isAdmin = pathname.startsWith('/admin');
 
-  if (isGrandOpening) {
+  if (isAdmin) {
     return <>{children}</>;
   }
 

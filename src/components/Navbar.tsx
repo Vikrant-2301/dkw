@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/shop', label: 'Shop' },
-    { href: '/grand-opening', label: '🎊 Grand Opening' },
+    { href: '/track', label: 'Track Order' },
     { href: '/process', label: 'Our Process' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact & Visit' },
@@ -68,10 +68,6 @@ export const Navbar: React.FC = () => {
             <span className="hidden md:inline text-stone-300 font-medium">
               100% Sortex Rajasthan Mustard • Free Delivery up to 15km
             </span>
-            <a href="/grand-opening" className="hidden lg:inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-300 font-bold text-[9px] sm:text-[10px] tracking-wider hover:bg-amber-500/40 transition-colors">
-              <span className="w-1 h-1 rounded-full bg-amber-400 animate-ping inline-block" />
-              🎊 Grand Opening: 1 Nov
-            </a>
           </div>
 
           {/* Quick Contacts */}

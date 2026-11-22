@@ -46,17 +46,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Product Image Link */}
         <Link
           href={`/product/${product.slug}`}
-          className="relative aspect-square w-full bg-stone-100 overflow-hidden block"
+          className="relative aspect-square w-full bg-stone-50/80 overflow-hidden flex items-center justify-center p-3 sm:p-4 group/img block"
         >
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2 sm:p-3">
-            <span className="text-white text-[10px] sm:text-xs font-semibold flex items-center gap-1">
+          <div className="relative w-full h-full flex items-center justify-center">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 ease-out"
+            />
+          </div>
+          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2 sm:p-3 pointer-events-none">
+            <span className="text-stone-900 bg-white/90 backdrop-blur-xs text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
               View <FiArrowRight className="w-3 h-3" />
             </span>
           </div>

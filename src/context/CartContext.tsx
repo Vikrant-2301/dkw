@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { Product, ProductVolume, CartItem } from '@/types';
 
 interface CartContextType {
@@ -12,7 +12,8 @@ interface CartContextType {
   subtotal: number;
   discount: number;
   couponCode: string;
-  applyCoupon: (code: string) => { success: boolean; message: string };
+  applyCoupon: (code: string) => Promise<{ success: boolean; message: string }>;
+  removeCoupon: () => void;
   shippingFee: number;
   total: number;
   totalItems: number;
@@ -20,7 +21,25 @@ interface CartContextType {
   setIsCartOpen: (open: boolean) => void;
 }
 
-const CartContext = createContext<CartContextType | undefined>(undefined);
+const defaultCartContext: CartContextType = {
+  cart: [],
+  addToCart: () => {},
+  removeFromCart: () => {},
+  updateQuantity: () => {},
+  clearCart: () => {},
+  subtotal: 0,
+  discount: 0,
+  couponCode: '',
+  applyCoupon: async () => ({ success: false, message: 'Cart not ready' }),
+  removeCoupon: () => {},
+  shippingFee: 0,
+  total: 0,
+  totalItems: 0,
+  isCartOpen: false,
+  setIsCartOpen: () => {},
+};
+
+const CartContext = createContext<CartContextType>(defaultCartContext);
 
 const FREE_SHIPPING_THRESHOLD = 799;
 const STANDARD_SHIPPING = 80;
@@ -29,10 +48,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [cart, setCart] = useState<CartItem[]>([]);
   const [couponCode, setCouponCode] = useState<string>('');
   const [discountPercent, setDiscountPercent] = useState<number>(0);
+  const [fixedDiscount, setFixedDiscount] = useState<number>(0);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
-  // Load cart from localStorage
+  // Load cart and coupon from localStorage after mount
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem('dkw_cart');
@@ -40,9 +60,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCart(JSON.parse(savedCart));
       }
       const savedCoupon = localStorage.getItem('dkw_coupon');
-      if (savedCoupon === 'DKW10' || savedCoupon === 'PURE10') {
+      if (savedCoupon) {
         setCouponCode(savedCoupon);
-        setDiscountPercent(10);
       }
     } catch {
       // ignore
@@ -61,6 +80,86 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     }
   }, [cart, isLoaded]);
+
+  // Save coupon to localStorage
+  useEffect(() => {
+    if (isLoaded) {
+      try {
+        if (couponCode) {
+          localStorage.setItem('dkw_coupon', couponCode);
+        } else {
+          localStorage.removeItem('dkw_coupon');
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }, [couponCode, isLoaded]);
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.selectedVolume.price * item.quantity,
+    0
+  );
+
+  // Dynamic apply coupon function connected to MongoDB
+  const applyCoupon = useCallback(
+    async (code: string): Promise<{ success: boolean; message: string }> => {
+      const cleanCode = code.trim().toUpperCase();
+      if (!cleanCode) {
+        setCouponCode('');
+        setDiscountPercent(0);
+        setFixedDiscount(0);
+        try {
+          localStorage.removeItem('dkw_coupon');
+        } catch {}
+        return { success: false, message: 'Please enter a coupon code' };
+      }
+
+      try {
+        const res = await fetch('/api/coupons/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: cleanCode, subtotal }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          setCouponCode(data.code);
+          if (data.discountType === 'percentage') {
+            setDiscountPercent(data.discountValue);
+            setFixedDiscount(0);
+          } else {
+            setDiscountPercent(0);
+            setFixedDiscount(data.discountAmount);
+          }
+          try {
+            localStorage.setItem('dkw_coupon', data.code);
+          } catch {}
+          return { success: true, message: data.message };
+        } else {
+          setCouponCode('');
+          setDiscountPercent(0);
+          setFixedDiscount(0);
+          try {
+            localStorage.removeItem('dkw_coupon');
+          } catch {}
+          return { success: false, message: data.message || 'Invalid coupon code' };
+        }
+      } catch {
+        return { success: false, message: 'Could not validate coupon. Please try again.' };
+      }
+    },
+    [subtotal]
+  );
+
+  const removeCoupon = () => {
+    setCouponCode('');
+    setDiscountPercent(0);
+    setFixedDiscount(0);
+    try {
+      localStorage.removeItem('dkw_coupon');
+    } catch {}
+  };
 
   const addToCart = (product: Product, volume: ProductVolume, quantity = 1) => {
     setCart((prevCart) => {
@@ -104,35 +203,25 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const clearCart = () => {
     setCart([]);
-    localStorage.removeItem('dkw_cart');
+    setCouponCode('');
+    setDiscountPercent(0);
+    setFixedDiscount(0);
+    try {
+      localStorage.removeItem('dkw_cart');
+      localStorage.removeItem('dkw_coupon');
+    } catch {}
   };
 
-  const applyCoupon = (code: string) => {
-    const cleanCode = code.trim().toUpperCase();
-    if (cleanCode === 'DKW10' || cleanCode === 'PURE10') {
-      setCouponCode(cleanCode);
-      setDiscountPercent(10);
-      try {
-        localStorage.setItem('dkw_coupon', cleanCode);
-      } catch {}
-      return { success: true, message: 'Coupon applied! 10% discount added.' };
-    } else if (cleanCode === 'DELHIKOLHU') {
-      setCouponCode(cleanCode);
-      setDiscountPercent(15);
-      return { success: true, message: 'Welcome offer! 15% discount applied.' };
-    } else {
-      return { success: false, message: 'Invalid coupon code. Try DKW10' };
-    }
-  };
+  // Calculate discount: either percentage or fixed
+  let discount = 0;
+  if (discountPercent > 0) {
+    discount = Math.round((subtotal * discountPercent) / 100);
+  } else if (fixedDiscount > 0) {
+    discount = Math.min(subtotal, fixedDiscount);
+  }
 
-  const subtotal = cart.reduce(
-    (acc, item) => acc + item.selectedVolume.price * item.quantity,
-    0
-  );
-
-  const discount = Math.round((subtotal * discountPercent) / 100);
-
-  const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+  const shippingFee =
+    subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
 
   const total = Math.max(0, subtotal - discount + shippingFee);
 
@@ -150,6 +239,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         discount,
         couponCode,
         applyCoupon,
+        removeCoupon,
         shippingFee,
         total,
         totalItems,

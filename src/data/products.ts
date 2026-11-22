@@ -18,13 +18,15 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     featured: true,
     bestSeller: true,
-    image: '/images/black_mustard.jpg',
-    additionalImages: ['/images/process_live.jpg'],
+    image: '/products/black-mustard-oil.jpg',
+    bottleImage: '/products/black-mustard-oil.jpg',
+    showcaseImage: '/products/black-mustard-oil.jpg',
+    additionalImages: ['/products/black-mustard-oil.jpg', '/images/black_mustard.jpg'],
     volumes: [
-      { size: '500ml', price: 100, originalPrice: 120, packaging: 'Glass Bottle (काँच की बोतल)' },
-      { size: '1 Liter', price: 180, originalPrice: 220, packaging: 'Glass Bottle (काँच की बोतल)' },
-      { size: '2 Liters', price: 350, originalPrice: 420, packaging: 'Container (कंटेनर)' },
-      { size: '5 Liters', price: 850, originalPrice: 1050, packaging: 'Traditional Tin (टीन केन)' }
+      { size: '500ml', price: 100, originalPrice: 120, packaging: 'Glass Bottle (काँच की बोतल)', inStock: true },
+      { size: '1 Liter', price: 180, originalPrice: 220, packaging: 'Glass Bottle (काँच की बोतल)', inStock: true },
+      { size: '2 Liters', price: 350, originalPrice: 420, packaging: 'Container (कंटेनर)', inStock: true },
+      { size: '5 Liters', price: 850, originalPrice: 1050, packaging: 'Traditional Tin (टीन केन)', inStock: true }
     ],
     benefits: [
       'Sourced from 100% Sortex cleaned Rajasthan mustard seeds (राजस्थान की सॉर्टेक्स सरसों)',
@@ -51,12 +53,15 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     featured: true,
     bestSeller: false,
-    image: '/images/yellow_mustard.jpg',
+    image: '/products/white-mustard-oil.jpg',
+    bottleImage: '/products/white-mustard-oil.jpg',
+    showcaseImage: '/products/white-mustard-oil.jpg',
+    additionalImages: ['/products/white-mustard-oil.jpg', '/images/yellow_mustard.jpg'],
     volumes: [
-      { size: '500ml', price: 110, originalPrice: 130, packaging: 'Glass Bottle' },
-      { size: '1 Liter', price: 200, originalPrice: 240, packaging: 'Glass Bottle' },
-      { size: '2 Liters', price: 390, originalPrice: 460, packaging: 'Container' },
-      { size: '5 Liters', price: 950, originalPrice: 1150, packaging: 'Tin Can' }
+      { size: '500ml', price: 110, originalPrice: 130, packaging: 'Glass Bottle', inStock: true },
+      { size: '1 Liter', price: 200, originalPrice: 240, packaging: 'Glass Bottle', inStock: true },
+      { size: '2 Liters', price: 390, originalPrice: 460, packaging: 'Container', inStock: true },
+      { size: '5 Liters', price: 950, originalPrice: 1150, packaging: 'Tin Can', inStock: true }
     ],
     benefits: [
       'Mild, light, and easy to digest - gentle on stomach',
@@ -83,12 +88,15 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     featured: true,
     bestSeller: true,
-    image: '/images/yellow_mustard.jpg',
+    image: '/products/yellow-mustard-oil.jpg',
+    bottleImage: '/products/yellow-mustard-oil-round.jpg',
+    showcaseImage: '/products/yellow-mustard-oil.jpg',
+    additionalImages: ['/products/yellow-mustard-oil-round.jpg', '/products/yellow-mustard-oil.jpg'],
     volumes: [
-      { size: '500ml', price: 105, originalPrice: 125, packaging: 'Glass Bottle' },
-      { size: '1 Liter', price: 190, originalPrice: 230, packaging: 'Glass Bottle' },
-      { size: '2 Liters', price: 370, originalPrice: 440, packaging: 'Container' },
-      { size: '5 Liters', price: 900, originalPrice: 1100, packaging: 'Tin Can' }
+      { size: '500ml', price: 105, originalPrice: 125, packaging: 'Glass Bottle', inStock: true },
+      { size: '1 Liter', price: 190, originalPrice: 230, packaging: 'Glass Bottle', inStock: true },
+      { size: '2 Liters', price: 370, originalPrice: 440, packaging: 'Container', inStock: true },
+      { size: '5 Liters', price: 900, originalPrice: 1100, packaging: 'Tin Can', inStock: true }
     ],
     benefits: [
       '100% Sortex cleaned native Rajasthani yellow mustard',
@@ -114,11 +122,14 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     featured: true,
     bestSeller: false,
-    image: '/images/coconut_oil.jpg',
+    image: '/products/coconut-oil.jpg',
+    bottleImage: '/products/coconut-oil.jpg',
+    showcaseImage: '/products/coconut-oil.jpg',
+    additionalImages: ['/products/coconut-oil.jpg', '/images/coconut_oil.jpg'],
     volumes: [
-      { size: '500ml', price: 130, originalPrice: 155, packaging: 'Glass Bottle' },
-      { size: '1 Liter', price: 240, originalPrice: 290, packaging: 'Glass Bottle' },
-      { size: '2 Liters', price: 460, originalPrice: 560, packaging: 'Container' }
+      { size: '500ml', price: 130, originalPrice: 155, packaging: 'Glass Bottle', inStock: true },
+      { size: '1 Liter', price: 240, originalPrice: 290, packaging: 'Glass Bottle', inStock: true },
+      { size: '2 Liters', price: 460, originalPrice: 560, packaging: 'Container', inStock: true }
     ],
     benefits: [
       'Pressed from select whole dried coconut copra',
@@ -144,11 +155,14 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     featured: false,
     bestSeller: false,
-    image: '/images/sesame_oil.jpg',
+    image: '/products/white-sesame-oil.jpg',
+    bottleImage: '/products/white-sesame-oil.jpg',
+    showcaseImage: '/products/white-sesame-oil.jpg',
+    additionalImages: ['/products/white-sesame-oil.jpg', '/images/sesame_oil.jpg'],
     volumes: [
-      { size: '500ml', price: 140, originalPrice: 170, packaging: 'Glass Bottle' },
-      { size: '1 Liter', price: 260, originalPrice: 320, packaging: 'Glass Bottle' },
-      { size: '2 Liters', price: 500, originalPrice: 620, packaging: 'Container' }
+      { size: '500ml', price: 140, originalPrice: 170, packaging: 'Glass Bottle', inStock: true },
+      { size: '1 Liter', price: 260, originalPrice: 320, packaging: 'Glass Bottle', inStock: true },
+      { size: '2 Liters', price: 500, originalPrice: 620, packaging: 'Container', inStock: true }
     ],
     benefits: [
       'Natural source of calcium and zinc for bone health',
