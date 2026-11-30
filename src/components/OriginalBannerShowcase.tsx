@@ -9,10 +9,10 @@ export const OriginalBannerShowcase: React.FC = () => {
   const products = [
     { label: 'YELLOW MUSTARD', href: '/product/yellow-mustard-oil' },
     { label: 'BLACK MUSTARD', href: '/product/black-mustard-oil' },
-    { label: 'COCONUT OIL', href: '/product/wood-pressed-coconut-oil' },
+    { label: 'COCONUT OIL', href: '/product/coconut-oil' },
     { label: 'BADAM ROGAN', href: '/product/pure-badam-rogan-almond-oil' },
-    { label: 'WHITE SESAME OIL', href: '/product/wood-pressed-white-sesame-oil' },
-    { label: 'GROUNDNUT OIL', href: '/product/wood-pressed-groundnut-oil' },
+    { label: 'WHITE SESAME OIL', href: '/product/white-sesame-oil' },
+    { label: 'GROUNDNUT OIL', href: '/product/groundnut-oil' },
   ];
 
   return (
@@ -134,7 +134,7 @@ export const OriginalBannerShowcase: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 2: Live Wood-Press Kolhu Ghani */}
+          {/* Card 2: Live Cold-Press Kolhu Ghani */}
           <div className="flex items-center gap-3.5 bg-white/10 backdrop-blur-xs p-3.5 rounded-2xl border border-white/10 hover:bg-white/15 transition-colors">
             <div className="w-16 h-16 rounded-xl overflow-hidden relative flex-shrink-0">
               <Image
@@ -146,7 +146,7 @@ export const OriginalBannerShowcase: React.FC = () => {
               />
             </div>
             <div>
-              <h4 className="text-amber-300 font-bold text-xs sm:text-sm">Lakdi Ki Ghani (Wooden Kolhu)</h4>
+              <h4 className="text-amber-300 font-bold text-xs sm:text-sm">Lakdi Ki Ghani (Cold-Press Ghani)</h4>
               <p className="text-[11px] sm:text-xs text-white/80 line-clamp-2 mt-0.5">
                 Slow crushed without artificial heat. Zero chemicals, 100% natural pure oil.
               </p>

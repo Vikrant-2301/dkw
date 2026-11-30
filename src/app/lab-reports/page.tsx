@@ -16,7 +16,7 @@ export default function LabReportsPage() {
       {/* Banner */}
       <div className="rounded-3xl bg-gradient-to-r from-stone-900 via-stone-850 to-red-950 text-white p-8 sm:p-12 shadow-xl border border-stone-800 text-center max-w-4xl mx-auto">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-950 px-3.5 py-1.5 rounded-full border border-amber-800">
-          FSSAI प्रमाणित व 100% शुद्धता
+          100% शुद्धता व गुणवत्ता
         </span>
         <h1 className="text-3xl sm:text-4xl font-black font-serif mt-3 text-white">
           शुद्धता और भरोसे का वादा
@@ -36,8 +36,8 @@ export default function LabReportsPage() {
             <FiShield className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-bold text-stone-900 text-sm">FSSAI Certified</h4>
-            <p className="text-xs text-stone-500 font-mono mt-0.5">Lic No. 13322008000456</p>
+            <h4 className="font-bold text-stone-900 text-sm">100% प्राकृतिक शुद्धता</h4>
+            <p className="text-xs text-stone-500 mt-0.5">शून्य केमिकल व मिलावट</p>
           </div>
         </div>
 

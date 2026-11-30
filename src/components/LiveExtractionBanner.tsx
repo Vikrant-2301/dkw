@@ -37,7 +37,7 @@ export const LiveExtractionBanner: React.FC = () => {
                 <span className="text-amber-400 font-serif italic">भरोसे से बिकता है</span>
               </h2>
               <p className="text-stone-300 text-base sm:text-lg leading-relaxed pt-2">
-                Don&apos;t just take our word for purity. Walk straight into our Delhi Kolhu workshop, select your raw seeds from gunny bags, watch our wooden pestle slowly press the oil at 14 RPM, and get it bottled warm in front of your eyes.
+                Don&apos;t just take our word for purity. Walk straight into our Delhi Kolhu workshop, select your raw seeds from gunny bags, watch our cold-press ghani slowly extract the oil at low temperature, and get it bottled warm in front of your eyes.
               </p>
             </div>
 
@@ -90,7 +90,7 @@ export const LiveExtractionBanner: React.FC = () => {
             <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 group">
               <Image
                 src="/images/process_live.jpg"
-                alt="Lakdi Ki Ghani Wood-Press Kolhu live extraction in action"
+                alt="Cold-Pressed Kacchi Ghani live extraction in action"
                 fill
                 sizes="(max-width: 1024px) 100vw, 500px"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -101,7 +101,7 @@ export const LiveExtractionBanner: React.FC = () => {
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live Unit Snapshot
                   </span>
                   <p className="text-white font-bold text-sm mt-2">
-                    Traditional Wood Mortar &amp; Pestle (Lakdi Ka Kolhu) in Delhi
+                    Traditional Cold-Pressed Kacchi Ghani in Delhi
                   </p>
                   <p className="text-xs text-amber-200">Natural slow pressing without artificial heat</p>
                 </div>

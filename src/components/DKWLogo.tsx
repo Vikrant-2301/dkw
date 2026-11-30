@@ -60,7 +60,7 @@ export const DKWLogo: React.FC<DKWLogoProps> = ({
           >
             DELHI KOLHU WALE
           </span>
-          <span className="text-[7px] sm:text-[9px] font-black px-1 sm:px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-900 border border-amber-400/50 leading-none">
+          <span className="text-[7px] sm:text-[9px] font-black px-1 sm:px-1.5 py-0.5 text-amber-900 leading-none">
             TM
           </span>
         </div>

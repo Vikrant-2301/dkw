@@ -7,10 +7,10 @@ export const PRODUCTS: Product[] = [
     hindiName: 'सरसों कच्ची घानी (शुद्ध तेल)',
     slug: 'sarson-kacchi-ghani',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned Rajasthan Mustard (राजस्थान की सॉर्टेक्स सरसों)',
     shortDesc: 'Extracted from 100% Sortex cleaned Rajasthan mustard seeds. Authentic strong pungency and rich traditional aroma.',
-    description: 'Freshly extracted in front of your eyes from select Sortex-cleaned native mustard seeds of Rajasthan. Free from any chemical solvents, palm oil, or adulteration. Available in both Wood-Pressed (लकड़ी का कोल्हू) and Cold-Pressed (कच्ची घानी) methods. Ideal for daily Indian curries, tadka, and traditional pickles (अचार).',
+    description: 'Freshly extracted in front of your eyes from select Sortex-cleaned native mustard seeds of Rajasthan. Free from any chemical solvents, palm oil, or adulteration. पारंपरिक कच्ची घानी (Traditional Cold-Pressed) विधि से तैयार. Ideal for daily Indian curries, tadka, and traditional pickles (अचार).',
     price: 180,
     originalPrice: 220,
     rating: 4.9,
@@ -21,7 +21,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/black-mustard-oil.jpg',
     bottleImage: '/products/black-mustard-oil.jpg',
     showcaseImage: '/products/black-mustard-oil.jpg',
-    additionalImages: ['/products/black-mustard-oil.jpg', '/images/black_mustard.jpg'],
+    additionalImages: ['/images/black_mustard.jpg'],
     volumes: [
       { size: '500ml', price: 100, originalPrice: 120, packaging: 'Glass Bottle (काँच की बोतल)', inStock: true },
       { size: '1 Liter', price: 180, originalPrice: 220, packaging: 'Glass Bottle (काँच की बोतल)', inStock: true },
@@ -30,7 +30,7 @@ export const PRODUCTS: Product[] = [
     ],
     benefits: [
       'Sourced from 100% Sortex cleaned Rajasthan mustard seeds (राजस्थान की सॉर्टेक्स सरसों)',
-      'Available in both Wood-Pressed (लकड़ी का कोल्हू) and Cold-Pressed (कच्ची घानी)',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Rich authentic aroma and sharp pungent kick for cooking and pickles',
       'Zero chemicals, zero mineral oil, zero synthetic essence'
     ],
@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'सफेद सरसों (शुद्ध तेल)',
     slug: 'safed-sarson-oil',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned White Mustard (सफेद सॉर्टेक्स सरसों)',
     shortDesc: 'Mild, sweet and easily digestible white mustard oil. Low pungency and gentle for everyday family meals.',
     description: 'Pressed from select Sortex-cleaned white mustard seeds. Known for its delicate aroma, mild sweetness, and light texture. Perfect for families and children who prefer the health benefits of mustard oil without strong eye-watering pungency.',
@@ -56,7 +56,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/white-mustard-oil.jpg',
     bottleImage: '/products/white-mustard-oil.jpg',
     showcaseImage: '/products/white-mustard-oil.jpg',
-    additionalImages: ['/products/white-mustard-oil.jpg', '/images/yellow_mustard.jpg'],
+    additionalImages: ['/images/yellow_mustard.jpg'],
     volumes: [
       { size: '500ml', price: 110, originalPrice: 130, packaging: 'Glass Bottle', inStock: true },
       { size: '1 Liter', price: 200, originalPrice: 240, packaging: 'Glass Bottle', inStock: true },
@@ -66,7 +66,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Mild, light, and easy to digest - gentle on stomach',
       'Freshly pressed from Sortex cleaned Rajasthan white mustard',
-      'Available in Wood-Pressed & Cold-Pressed options',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Natural antioxidants without harsh pungency'
     ],
     processHighlight: 'Slow-pressed from pure white mustard seeds with zero chemicals.'
@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'पीली सरसों (शुद्ध तेल)',
     slug: 'peeli-sarson-oil',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned Yellow Mustard (पीली सॉर्टेक्स सरसों)',
     shortDesc: 'Golden yellow mustard oil with a naturally sweet, appetizing aroma. Ideal for every daily Indian dish.',
     description: 'Extracted from premium Sortex-cleaned Rajasthani yellow mustard seeds. Unlike black mustard, yellow mustard has a warm golden clarity, sweeter fragrance, and smooth mild pungency that enhances the flavor of vegetables and dals without bitterness.',
@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/yellow-mustard-oil.jpg',
     bottleImage: '/products/yellow-mustard-oil-round.jpg',
     showcaseImage: '/products/yellow-mustard-oil.jpg',
-    additionalImages: ['/products/yellow-mustard-oil-round.jpg', '/products/yellow-mustard-oil.jpg'],
+    additionalImages: ['/products/yellow-mustard-oil-round.jpg'],
     volumes: [
       { size: '500ml', price: 105, originalPrice: 125, packaging: 'Glass Bottle', inStock: true },
       { size: '1 Liter', price: 190, originalPrice: 230, packaging: 'Glass Bottle', inStock: true },
@@ -112,7 +112,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'नारियल का शुद्ध तेल',
     slug: 'nariyal-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Extracted from 100% dried whole copra (सूखा गोला). Pure edible grade for cooking, hair nourishment, and skin.',
     description: 'Crafted from pure sun-dried coconut copra. 100% edible and raw, with no artificial mineral oils or synthetic fragrance added. Excellent for South Indian dishes, baby massage, and deep hair conditioning.',
     price: 240,
@@ -125,7 +125,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/coconut-oil.jpg',
     bottleImage: '/products/coconut-oil.jpg',
     showcaseImage: '/products/coconut-oil.jpg',
-    additionalImages: ['/products/coconut-oil.jpg', '/images/coconut_oil.jpg'],
+    additionalImages: ['/images/coconut_oil.jpg'],
     volumes: [
       { size: '500ml', price: 130, originalPrice: 155, packaging: 'Glass Bottle', inStock: true },
       { size: '1 Liter', price: 240, originalPrice: 290, packaging: 'Glass Bottle', inStock: true },
@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'सफेद तिल (शुद्ध तेल)',
     slug: 'safed-til-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Rich in natural calcium and antioxidants. Excellent for bone strength, pooja rituals, and healthy cooking.',
     description: 'Extracted from clean white sesame seeds. In Ayurveda, sesame oil is considered one of the finest oils for body rejuvenation and bone strength. Clean, nutritious, and lightly nutty in flavor.',
     price: 260,
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/white-sesame-oil.jpg',
     bottleImage: '/products/white-sesame-oil.jpg',
     showcaseImage: '/products/white-sesame-oil.jpg',
-    additionalImages: ['/products/white-sesame-oil.jpg', '/images/sesame_oil.jpg'],
+    additionalImages: ['/images/sesame_oil.jpg'],
     volumes: [
       { size: '500ml', price: 140, originalPrice: 170, packaging: 'Glass Bottle', inStock: true },
       { size: '1 Liter', price: 260, originalPrice: 320, packaging: 'Glass Bottle', inStock: true },
@@ -167,10 +167,10 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Natural source of calcium and zinc for bone health',
       'Traditional Ayurvedic oil for therapeutic body massage',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Great for Asian stir-fries, tempering, and ritual pooja'
     ],
-    processHighlight: 'Slow wood-pressed from pure white sesame seeds.'
+    processHighlight: 'Slow cold-pressed from pure white sesame seeds.'
   },
   {
     id: 'kale-til-tel',
@@ -178,7 +178,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'काले तिल (शुद्ध तेल)',
     slug: 'kale-til-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Potent Ayurvedic oil from black sesame seeds. Highly beneficial for joint pain massage and hair care.',
     description: 'Black sesame oil is treasured in Ayurveda for pacifying Vata dosha. Its warm potency penetrates deep into muscles and joints, easing winter stiffness and revitalizing dry scalp and hair follicles.',
     price: 280,
@@ -197,7 +197,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Top-choice Ayurvedic oil for joint and back massage',
       'Helps strengthen hair roots and delay premature greying',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       '100% pure desi black sesame seeds'
     ],
     processHighlight: 'Cold extracted slowly from native black sesame seeds.'
@@ -208,7 +208,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'मूंगफली का शुद्ध तेल',
     slug: 'mungfali-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Sweet nutty oil from native groundnuts. High smoke point - ideal for puris, pakoras, and non-sticky cooking.',
     description: 'Cold-pressed from premium Indian groundnuts (peanuts). Has a high heat tolerance that prevents food from burning or soaking excess oil. Keeps puris crispy and curries light, without post-meal heaviness.',
     price: 210,
@@ -228,7 +228,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'High smoke point ideal for frying and daily sabzis',
       'Loaded with heart-friendly monounsaturated fats',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Zero chemical bleaching and non-sticky'
     ],
     processHighlight: 'Freshly extracted from clean whole groundnut kernels.'
@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'बादाम का शुद्ध तेल',
     slug: 'badam-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: '100% pure sweet almond oil. Excellent for memory, glowing skin, infant massage, and bedtime milk.',
     description: 'Extracted slowly from edible sweet almond kernels before your eyes. Far superior to commercial mineral-infused hair oils. Safe for internal consumption with warm milk, as well as nourishing facial skin and baby massage.',
     price: 450,
@@ -270,7 +270,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'अलसी का शुद्ध तेल',
     slug: 'alsi-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Plant-based powerhouse of Omega-3 fatty acids. Promotes cardiovascular wellness and joint comfort.',
     description: 'Cold-pressed from clean flaxseeds. Flaxseed oil is the richest vegetarian source of Alpha-Linolenic Acid (ALA Omega-3). One spoonful a day helps balance cholesterol and relieve joint stiffness.',
     price: 230,
@@ -288,7 +288,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Richest vegetarian source of natural Omega-3',
       'Supports cardiovascular wellness and healthy BP',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Raw, unrefined, and single-origin seeds'
     ],
     processHighlight: 'Cold-pressed from golden flaxseeds without heat.'
@@ -299,7 +299,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'कलौंजी का शुद्ध तेल',
     slug: 'kalonji-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: '100% pure Nigella Sativa black seed oil. Renowned Ayurvedic tonic for immunity, hair, and metabolism.',
     description: 'Pressed directly from pure black cumin (Kalonji) seeds. Revered across traditional medicine systems for boosting overall immune health, balancing sugar levels, and revitalizing thinning hair.',
     price: 350,
@@ -318,7 +318,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Boosts natural immunity and metabolic health',
       'Effective remedy for controlling severe hair fall',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       '100% pure black cumin seed extract'
     ],
     processHighlight: 'Unrefined, pure Kalonji oil with rich active compounds.'
@@ -329,7 +329,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'अखरोट का शुद्ध तेल',
     slug: 'akhrot-tel',
     category: 'oil',
-    availableTypes: 'Available in Wood-Pressed (लकड़ी का कोल्हू) & Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
     shortDesc: 'Rich in Vitamin E and antioxidants. Nourishes nerve health, brain function, and skin radiance.',
     description: 'Cold-pressed from premium edible walnut kernels. Known for high polyunsaturated fatty acids and Vitamin E that soothe dry skin, fade dark circles, and calm the nervous system.',
     price: 480,
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Supports brain function and nervous system vitality',
       'Helps reduce dark circles and fine lines',
-      'Available in Wood-Pressed & Cold-Pressed',
+      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
       'Made from whole edible walnut kernels'
     ],
     processHighlight: 'Pure walnut extract without artificial fragrance.'
@@ -483,8 +483,8 @@ export const PRODUCTS: Product[] = [
     slug: 'cow-bilona-ghee',
     category: 'ghee',
     availableTypes: 'Hand-churned in Clay Pots (मिट्टी की हांड़ी का बिलोना घी)',
-    shortDesc: 'Cultured in earthen clay pots and churned with wooden mathani. Golden grainy texture, heavenly aroma.',
-    description: 'Crafted the Vedic way. Fresh Desi cow milk is simmered slowly, fermented into whole curd in terracotta clay pots, and churned bi-directionally with a wooden mathani to extract pure makkhan. The makkhan is gently clarified into golden aromatic Danedar ghee. Light to digest and packed with natural butyric acid.',
+    shortDesc: 'Cultured in earthen clay pots and churned with traditional bilona mathani. Golden grainy texture, heavenly aroma.',
+    description: 'Crafted the Vedic way. Fresh Desi cow milk is simmered slowly, fermented into whole curd in terracotta clay pots, and churned bi-directionally with a traditional bilona mathani to extract pure makkhan. The makkhan is gently clarified into golden aromatic Danedar ghee. Light to digest and packed with natural butyric acid.',
     price: 750,
     originalPrice: 900,
     rating: 5.0,
@@ -515,7 +515,7 @@ export const PRODUCTS: Product[] = [
     category: 'ghee',
     availableTypes: 'Hand-churned in Clay Pots (मिट्टी की हांड़ी का बिलोना घी)',
     shortDesc: 'From pure Murrah buffalo milk curd. Snowy white, densely grainy, and rich in stamina-building nutrients.',
-    description: 'Made traditionally from whole curd of Murrah buffalo milk. Cultured in earthen pots and churned slowly with a wooden mathani. Renowned for its snowy white color, dense danedar grain, and robust flavor. Perfect for building physical strength, stamina, and preparing festive halwas and laddoos.',
+    description: 'Made traditionally from whole curd of Murrah buffalo milk. Cultured in earthen pots and churned slowly with a traditional bilona mathani. Renowned for its snowy white color, dense danedar grain, and robust flavor. Perfect for building physical strength, stamina, and preparing festive halwas and laddoos.',
     price: 650,
     originalPrice: 780,
     rating: 4.9,
@@ -542,7 +542,7 @@ export const PRODUCTS: Product[] = [
 
 export const CATEGORIES = [
   { id: 'all', name: 'All Products (सभी उत्पाद)', hindi: 'सभी 17 शुद्ध तेल व घी' },
-  { id: 'oil', name: 'Pure Oils (शुद्ध तेल)', hindi: 'Wood-Pressed & Cold-Pressed Oils' },
+  { id: 'oil', name: 'Pure Oils (शुद्ध तेल)', hindi: 'पारंपरिक कच्ची घानी शुद्ध तेल' },
   { id: 'ghee', name: 'Bilona Ghee (देसी बिलोना घी)', hindi: 'Cow & Buffalo Clay-Pot Bilona Ghee' }
 ];
 
@@ -576,7 +576,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: 'What does "आँखों के सामने निकलता भरोसे से बिकता है" mean?',
-    a: 'It means 100% visible honesty. You can walk into our Krishna Nagar store (A1/10, Main Road, Near Chhachi Building) anytime between 9:00 AM and 11:00 PM, choose your raw seeds, watch the oil freshly pressed in wooden Kolhu or cold-press ghani, and take it home bottled fresh.'
+    a: 'It means 100% visible honesty. You can walk into our Krishna Nagar store (A1/10, Main Road, Near Chhachi Building) anytime between 9:00 AM and 11:00 PM, choose your raw seeds, watch the oil freshly pressed in cold-press kacchi ghani, and take it home bottled fresh.'
   },
   {
     q: 'Where do you source your mustard seeds from? (सरसों कहाँ की है?)',
@@ -584,11 +584,11 @@ export const FAQS = [
   },
   {
     q: 'What extraction methods do you offer for oils?',
-    a: 'All our oils are available in two authentic methods: 1) Wood-Pressed (लकड़ी का कोल्हू / Marachekku) and 2) Traditional Cold-Pressed (कच्ची घानी). Both methods operate slowly without artificial heat or chemical solvents.'
+    a: 'All our oils are extracted using the authentic Traditional Cold-Pressed (कच्ची घानी) method at low temperature without artificial heat, hexane, or chemical solvents.'
   },
   {
     q: 'How is your Bilona Ghee prepared? (बिलोना घी कैसे बनता है?)',
-    a: 'Unlike factory ghee made by boiling centrifugal cream, our ghee is made using the authentic Vedic method: Pure milk is cultured into whole curd in earthen clay pots, churned bi-directionally with a wooden mathani to extract butter, and gently simmered into golden Danedar (grainy) ghee.'
+    a: 'Unlike factory ghee made by boiling centrifugal cream, our ghee is made using the authentic Vedic method: Pure milk is cultured into whole curd in earthen clay pots, churned bi-directionally with a traditional bilona mathani to extract butter, and gently simmered into golden Danedar (grainy) ghee.'
   },
   {
     q: 'What are the delivery terms and shop timings?',

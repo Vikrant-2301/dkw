@@ -1,7 +1,8 @@
 export const SITE_CONFIG = {
   name: 'Delhi Kolhu Wale',
   shortName: 'DKW',
-  tagline: '100% Pure Wood-Pressed & Cold-Pressed Oils & Bilona Ghee',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.delhikolhuwale.com',
+  tagline: '100% Pure Cold-Pressed Oils & Bilona Ghee',
   hindiTagline: 'आँखों के सामने निकलता, भरोसे से बिकता है',
   establishedYear: '2024',
   guaranteeText: '100% Pure, Unrefined & Lab-Tested · शुद्धता का पक्का वादा',

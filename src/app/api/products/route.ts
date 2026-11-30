@@ -55,6 +55,92 @@ export async function GET() {
   return NextResponse.json({ success: true, products: memoryProducts, fallback: true });
 }
 
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const {
+      name,
+      hindiName = '',
+      category = 'oil',
+      shortDesc = '',
+      description = '',
+      sourcingNote = '',
+      image = '/images/1.png',
+      additionalImages = [],
+      price = 100,
+      originalPrice = 120,
+      inStock = true,
+      bestSeller = false,
+      featured = false,
+      isSpecialOffer = false,
+      specialOffer = '',
+      volumes = [],
+    } = body;
+
+    if (!name) {
+      return NextResponse.json({ error: 'Product name is required' }, { status: 400 });
+    }
+
+    const slug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)+/g, '');
+    const id = `${slug}-${Date.now().toString().slice(-4)}`;
+
+    const newProduct: Product = {
+      id,
+      slug,
+      name,
+      hindiName,
+      category,
+      shortDesc,
+      description,
+      sourcingNote,
+      image,
+      additionalImages: Array.isArray(additionalImages) ? additionalImages : [],
+      price: Number(price),
+      originalPrice: Number(originalPrice),
+      rating: 5.0,
+      reviewsCount: 1,
+      inStock: Boolean(inStock),
+      bestSeller: Boolean(bestSeller),
+      featured: Boolean(featured),
+      isSpecialOffer: Boolean(isSpecialOffer),
+      specialOffer,
+      volumes: Array.isArray(volumes) && volumes.length > 0
+        ? volumes
+        : [
+            { size: '500ml', price: Number(price), originalPrice: Number(originalPrice), packaging: 'Glass Bottle', inStock: true },
+            { size: '1 Liter', price: Math.round(Number(price) * 1.8), originalPrice: Math.round(Number(originalPrice) * 1.8), packaging: 'Glass Bottle', inStock: true }
+          ],
+      benefits: ['Heart-Healthy Nutrition', 'Natural Vitamins Preserved'],
+      processHighlight: 'पारंपरिक कच्ची घानी (Cold-Pressed)',
+    };
+
+    memoryProducts.unshift(newProduct);
+
+    try {
+      const productsCol = await getProductsCollection();
+      await productsCol.insertOne({
+        ...newProduct,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+    } catch (dbErr) {
+      console.warn('Could not persist new product to MongoDB, saved to memory:', dbErr);
+    }
+
+    return NextResponse.json({
+      success: true,
+      product: newProduct,
+      message: 'Product created successfully',
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}
+
 export async function PUT(req: NextRequest) {
   try {
     const body = await req.json();
@@ -67,7 +153,9 @@ export async function PUT(req: NextRequest) {
       category,
       shortDesc,
       description,
+      sourcingNote,
       image,
+      additionalImages,
       bottleImage,
       showcaseImage,
       price,
@@ -121,7 +209,9 @@ export async function PUT(req: NextRequest) {
       if (category !== undefined) updatedProduct.category = category;
       if (shortDesc !== undefined) updatedProduct.shortDesc = shortDesc;
       if (description !== undefined) updatedProduct.description = description;
+      if (sourcingNote !== undefined) updatedProduct.sourcingNote = sourcingNote;
       if (image !== undefined) updatedProduct.image = image;
+      if (Array.isArray(additionalImages)) updatedProduct.additionalImages = additionalImages;
       if (bottleImage !== undefined) updatedProduct.bottleImage = bottleImage;
       if (showcaseImage !== undefined) updatedProduct.showcaseImage = showcaseImage;
       if (price !== undefined) updatedProduct.price = Number(price);
@@ -145,9 +235,11 @@ export async function PUT(req: NextRequest) {
     // Update MongoDB
     try {
       const productsCol = await getProductsCollection();
+      const { _id, ...productToSet } = updatedProduct as Product & { _id?: unknown };
+      void _id;
       await productsCol.updateOne(
         { id },
-        { $set: { ...updatedProduct, updatedAt: new Date() } },
+        { $set: { ...productToSet, updatedAt: new Date() } },
         { upsert: true }
       );
     } catch (dbErr) {
@@ -158,6 +250,34 @@ export async function PUT(req: NextRequest) {
       success: true,
       product: updatedProduct,
       message: 'Product updated successfully',
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json({ error: 'Product id is required' }, { status: 400 });
+    }
+
+    memoryProducts = memoryProducts.filter((p) => p.id !== id);
+
+    try {
+      const productsCol = await getProductsCollection();
+      await productsCol.deleteOne({ id });
+    } catch (dbErr) {
+      console.warn('Could not delete product from MongoDB:', dbErr);
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Product deleted successfully',
     });
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : String(error);

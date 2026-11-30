@@ -3,268 +3,230 @@
 import React from 'react';
 import Link from 'next/link';
 import { DKWLogo } from './DKWLogo';
-import { 
-  FiPhone, 
-  FiMail, 
-  FiMapPin, 
-  FiClock, 
-  FiShield, 
-  FiCheckCircle, 
-  FiTruck, 
+import {
+  FiArrowUpRight,
+  FiCheckCircle,
+  FiClock,
   FiHeart,
-  FiExternalLink
+  FiMail,
+  FiMapPin,
+  FiPhone,
+  FiShield,
+  FiTruck,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+
+const PHONE = '9599207645';
+const MAPS = 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7';
+const WA = `https://wa.me/91${PHONE}?text=Hello%20Delhi%20Kolhu%20Wale,%20I%20want%20to%20order%20pure%20cold-pressed%20oil%20and%20bilona%20ghee.`;
+
+const TRUST = [
+  { icon: FiCheckCircle, t: 'Live Extraction', h: 'आँखों के सामने पिराई' },
+  { icon: FiShield, t: 'Rajasthan Sortex', h: '100% साफ छाँटी सरसों' },
+  { icon: FiTruck, t: 'Free Delivery', h: 'Same-day up to 15 km' },
+  { icon: FiHeart, t: 'Vedic Bilona Ghee', h: 'मिट्टी की हांड़ी का बिलोना घी' },
+];
+
+const OIL_LINKS = [
+  { href: '/product/sarson-kacchi-ghani', label: 'Mustard Kacchi Ghani Oil (कच्ची घानी)' },
+  { href: '/product/peeli-sarson-oil', label: 'Peeli Sarson Oil (Yellow Mustard)' },
+  { href: '/product/safed-sarson-oil', label: 'Safed Sarson Oil (White Mustard)' },
+  { href: '/product/mungfali-tel', label: 'Pure Groundnut Oil (मूंगफली तेल)' },
+  { href: '/product/nariyal-tel', label: 'Pure Coconut Oil (नारियल तेल)' },
+  { href: '/product/badam-tel', label: 'Pure Badam Rogan (बादाम तेल)' },
+];
+
+const INFO_LINKS = [
+  { href: '/product/cow-bilona-ghee', label: 'Desi Cow Bilona Ghee' },
+  { href: '/product/buffalo-bilona-ghee', label: 'Murrah Buffalo Bilona Ghee' },
+  { href: '/shop', label: 'All Products (सभी उत्पाद)' },
+  { href: '/process', label: 'Our Process (हमारा तरीका)' },
+  { href: '/track', label: 'Track Order (ऑर्डर ट्रैक करें)' },
+  { href: '/about', label: 'About DKW (हमारे बारे में)' },
+  { href: '/contact', label: 'Contact & Store Visit' },
+];
+
+const ColHeading = ({ children }: { children: React.ReactNode }) => (
+  <h4 className="mb-5 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FFC72C]">
+    <span className="h-[3px] w-6 rounded-full bg-[#FFC72C]" />
+    {children}
+  </h4>
+);
+
+const linkCls = 'text-sm text-white/70 transition-colors hover:text-[#FFC72C] break-words';
 
 export const Footer: React.FC = () => {
   return (
     <>
-      <footer className="bg-stone-950 text-stone-300 pt-12 pb-8 border-t border-stone-800 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* 4 Trust Highlights */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 pb-8 sm:pb-10 border-b border-stone-800">
-            <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl bg-stone-900/40 border border-stone-800/60">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0">
-                <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+      <footer className="relative overflow-hidden bg-[#4a080d] text-white">
+        {/* trust strip */}
+        <div className="border-b border-white/10 bg-[#C8102E]">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-6 gap-y-4 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {TRUST.map(({ icon: Icon, t, h }) => (
+              <div key={t} className="flex items-center gap-3 min-w-0">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FFC72C] text-[#5A0A10]">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 leading-tight">
+                  <div className="text-sm font-extrabold">{t}</div>
+                  <div className="truncate text-xs text-white/80">{h}</div>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h4 className="font-bold text-white text-xs sm:text-sm truncate">Live Extraction</h4>
-                <p className="text-[10px] sm:text-[11px] text-stone-400 truncate">आँखों के सामने पिराई</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl bg-stone-900/40 border border-stone-800/60">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center flex-shrink-0">
-                <FiShield className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="font-bold text-white text-xs sm:text-sm truncate">Rajasthan Sortex</h4>
-                <p className="text-[10px] sm:text-[11px] text-stone-400 truncate">100% साफ छाँटी सरसों</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl bg-stone-900/40 border border-stone-800/60">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-green-500/10 text-green-400 flex items-center justify-center flex-shrink-0">
-                <FiTruck className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="font-bold text-white text-xs sm:text-sm truncate">Free Delivery</h4>
-                <p className="text-[10px] sm:text-[11px] text-stone-400 truncate">Same-day up to 15km</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl bg-stone-900/40 border border-stone-800/60">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0">
-                <FiHeart className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="font-bold text-white text-xs sm:text-sm truncate">Vedic Bilona Ghee</h4>
-                <p className="text-[10px] sm:text-[11px] text-stone-400 truncate">मिट्टी की हांड़ी का बिलोना घी</p>
-              </div>
-            </div>
+            ))}
           </div>
+        </div>
 
-          {/* Main Footer Links & Info */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-10">
-            {/* Brand Column */}
-            <div className="lg:col-span-4 space-y-4">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* main grid */}
+          <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+            {/* brand */}
+            <div className="space-y-5 sm:col-span-2 lg:col-span-4">
               <DKWLogo size="md" theme="light" />
-              <p className="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-sm">
-                Authentic Lakdi Ki Ghani and Cold-Pressed oils crafted live in Delhi, accompanied by hand-churned Cow and Buffalo Vedic Bilona Ghee.
+              <p className="max-w-sm text-sm leading-relaxed text-white/70">
+                Authentic cold-pressed Kacchi Ghani oils made live in Delhi, with hand-churned Cow and
+                Buffalo Vedic Bilona Ghee.
               </p>
-              
-              <div className="pt-1">
-                <p className="text-xs text-amber-300 font-bold font-sans">
-                  &ldquo;आँखों के सामने निकलता, भरोसे से बिकता है&rdquo;
-                </p>
-              </div>
+              <p className="font-serif text-lg font-bold italic leading-snug text-[#FFC72C]">
+                &ldquo;आँखों के सामने निकलता, भरोसे से बिकता है&rdquo;
+              </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="px-2.5 py-1 rounded-md bg-stone-900 text-stone-300 border border-stone-800 font-mono">
-                  FSSAI: 13322008000456
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-stone-900 text-amber-400 border border-stone-800 font-medium">
-                  Rajasthan Sortex Mustard
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-stone-900 text-green-400 border border-stone-800 font-medium">
-                  15km Free Delivery
-                </span>
+              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
+                <a
+                  href={WA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC72C] px-6 py-3 text-xs font-extrabold uppercase tracking-widest text-[#5A0A10] transition hover:bg-white"
+                >
+                  <FaWhatsapp className="text-base" /> Order on WhatsApp
+                </a>
+                <a
+                  href={`tel:${PHONE}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-widest transition hover:border-white hover:bg-white hover:text-[#5A0A10]"
+                >
+                  <FiPhone /> Call
+                </a>
               </div>
             </div>
 
-            {/* Quick Links: Pure Oils */}
-            <div className="lg:col-span-3">
-              <h4 className="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-4 text-stone-200">
-                Pure Oils (शुद्ध तेल)
-              </h4>
-              <ul className="space-y-2 text-xs text-stone-400">
+            {/* oils */}
+            <nav aria-label="Pure oils" className="lg:col-span-3">
+              <ColHeading>Pure Oils</ColHeading>
+              <ul className="space-y-3">
+                {OIL_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
-                  <Link href="/product/sarson-kacchi-ghani" className="hover:text-amber-300 transition-colors">
-                    Mustard Kacchi Ghani Oil (कच्ची घानी)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/peeli-sarson-oil" className="hover:text-amber-300 transition-colors">
-                    Peeli Sarson Oil (Yellow Mustard)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/safed-sarson-oil" className="hover:text-amber-300 transition-colors">
-                    Safed Sarson Oil (White Mustard)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/mungfali-tel" className="hover:text-amber-300 transition-colors">
-                    Pure Groundnut Oil (मूंगफली तेल)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/nariyal-tel" className="hover:text-amber-300 transition-colors">
-                    Pure Coconut Oil (नारियल तेल)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/badam-tel" className="hover:text-amber-300 transition-colors">
-                    Pure Badam Rogan (बादाम तेल)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop?category=oil" className="hover:text-amber-300 transition-colors text-amber-400 font-semibold pt-1 inline-block">
-                    View All 15 Oils &rarr;
+                  <Link
+                    href="/shop?category=oil"
+                    className="inline-flex items-center gap-1 pt-1 text-sm font-bold text-[#FFC72C] hover:text-white transition-colors"
+                  >
+                    View all 15 oils <FiArrowUpRight />
                   </Link>
                 </li>
               </ul>
-            </div>
+            </nav>
 
-            {/* Quick Links: Ghee & About */}
-            <div className="lg:col-span-2">
-              <h4 className="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-4 text-stone-200">
-                Bilona Ghee &amp; Info
-              </h4>
-              <ul className="space-y-2 text-xs text-stone-400">
-                <li>
-                  <Link href="/product/cow-bilona-ghee" className="hover:text-amber-300 transition-colors">
-                    Desi Cow Bilona Ghee
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/product/buffalo-bilona-ghee" className="hover:text-amber-300 transition-colors">
-                    Murrah Buffalo Bilona Ghee
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop" className="hover:text-amber-300 transition-colors">
-                    All Products (सभी उत्पाद)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/process" className="hover:text-amber-300 transition-colors">
-                    Our Process (हमारा तरीका)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/track" className="hover:text-amber-300 transition-colors text-amber-400 font-semibold">
-                    Track Order (ऑर्डर ट्रैक करें)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="hover:text-amber-300 transition-colors">
-                    About DKW (हमारे बारे में)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-amber-300 transition-colors">
-                    Contact &amp; Store Visit
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/admin" className="hover:text-stone-300 transition-colors text-stone-500 text-[11px]">
-                    Admin Portal
-                  </Link>
-                </li>
+            {/* ghee & info */}
+            <nav aria-label="Ghee and information" className="lg:col-span-2">
+              <ColHeading>Ghee &amp; Info</ColHeading>
+              <ul className="space-y-3">
+                {INFO_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* Store Address & Contact */}
-            <div className="lg:col-span-3">
-              <h4 className="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-4 text-stone-200">
-                Visit Our Store (दुकान का पता)
-              </h4>
-              <ul className="space-y-3 text-xs text-stone-400">
-                <li className="flex items-start gap-2.5">
-                  <FiMapPin className="text-amber-400 w-4 h-4 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-stone-200 font-medium">
-                      A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi - 110051
+            {/* visit card */}
+            <div className="sm:col-span-2 lg:col-span-3">
+              <div className="rounded-3xl bg-[#FFC72C] p-5 text-[#5A0A10] sm:p-6">
+                <h4 className="font-serif text-xl font-black leading-tight">
+                  Visit the shop
+                  <span className="block text-sm font-bold text-[#C8102E]">दुकान का पता</span>
+                </h4>
+
+                <ul className="mt-4 space-y-3.5 text-sm">
+                  <li className="flex items-start gap-3">
+                    <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
+                    <span className="font-semibold leading-snug">
+                      A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051
                     </span>
-                    <a
-                      href="https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-amber-400 hover:underline flex items-center gap-1 mt-1 font-semibold"
-                    >
-                      <span>View on Google Maps</span>
-                      <FiExternalLink className="w-3 h-3" />
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <FiClock className="h-4 w-4 shrink-0 text-[#C8102E]" />
+                    <span className="font-semibold">Open daily, 9:00 AM – 11:00 PM</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <FiPhone className="h-4 w-4 shrink-0 text-[#C8102E]" />
+                    <a href={`tel:${PHONE}`} className="font-bold hover:underline">
+                      +91 {PHONE}
                     </a>
-                  </div>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <FiClock className="text-amber-400 w-4 h-4 flex-shrink-0" />
-                  <span>Open Daily: 9:00 AM – 11:00 PM</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <FiPhone className="text-amber-400 w-4 h-4 flex-shrink-0" />
-                  <a href="tel:9599207645" className="hover:text-amber-300 font-semibold text-white">
-                    +91 9599207645
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <FiMail className="text-amber-400 w-4 h-4 flex-shrink-0" />
-                  <a href="mailto:delhikolhuwale@gmail.com" className="hover:text-amber-300 text-stone-300">
-                    delhikolhuwale@gmail.com
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <FiTruck className="text-green-400 w-4 h-4 flex-shrink-0" />
-                  <span className="text-green-300 font-medium">
-                    Same-Day Free Home Delivery (&lt;15 km)
-                  </span>
-                </li>
-              </ul>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FiMail className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
+                    <a
+                      href="mailto:delhikolhuwale@gmail.com"
+                      className="font-semibold break-all hover:underline"
+                    >
+                      delhikolhuwale@gmail.com
+                    </a>
+                  </li>
+                </ul>
+
+                <a
+                  href={MAPS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5A0A10] px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-[#C8102E]"
+                >
+                  Get directions <FiArrowUpRight />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Clean Bottom Copyright Bar */}
-          <div className="pt-6 mt-4 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-            <p>
+          {/* bottom bar */}
+          <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pb-24 pt-6 text-xs text-white/60 sm:flex-row md:pb-8">
+            <p className="text-center sm:text-left">
               &copy; {new Date().getFullYear()} Delhi Kolhu Wale. A1/10 Krishna Nagar, Delhi-110051.
             </p>
-            <div className="flex items-center gap-4 text-stone-400">
-              <a href="https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <a href={MAPS} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#FFC72C]">
                 Google Maps
               </a>
-              <span>•</span>
-              <a href="tel:9599207645" className="hover:text-stone-300 transition-colors">
-                Call: 9599207645
+              <a href={`tel:${PHONE}`} className="transition-colors hover:text-[#FFC72C]">
+                Call: {PHONE}
               </a>
-              <span>•</span>
-              <a href="https://wa.me/919599207645" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
+              <a
+                href={`https://wa.me/91${PHONE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#FFC72C]"
+              >
                 WhatsApp Order
               </a>
             </div>
           </div>
         </div>
+
       </footer>
 
-      {/* Floating WhatsApp Action Button */}
+      {/* Floating WhatsApp button (sits above the mobile order bar) */}
       <a
-        href="https://wa.me/919599207645?text=Hello%20Delhi%20Kolhu%20Wale,%20I%20want%20to%20order%20pure%20cold-pressed%20oil%20and%20bilona%20ghee."
+        href={WA}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm p-3 sm:px-4 sm:py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
+        className="fixed bottom-20 right-3 z-40 flex items-center justify-center gap-2 rounded-full bg-green-600 p-3 text-xs font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-green-700 hover:shadow-2xl sm:px-4 sm:py-3 sm:text-sm md:bottom-6 md:right-6"
         aria-label="Chat on WhatsApp with Delhi Kolhu Wale"
       >
-        <FaWhatsapp className="w-5 h-5" />
+        <FaWhatsapp className="h-5 w-5" />
         <span className="hidden sm:inline">Order via WhatsApp</span>
       </a>
     </>

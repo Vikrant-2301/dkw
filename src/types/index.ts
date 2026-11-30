@@ -6,7 +6,7 @@ export interface ProductVolume {
   inStock?: boolean;
 }
 
-export type ProductCategory = 'oil' | 'ghee' | 'all';
+export type ProductCategory = 'oil' | 'ghee';
 
 export interface Product {
   id: string;
@@ -14,7 +14,7 @@ export interface Product {
   hindiName: string;
   slug: string;
   category: ProductCategory;
-  availableTypes?: string; // e.g. 'लकड़ी का कोल्हू (Wood Pressed) व कच्ची घानी (Cold Pressed)' or 'गाय का बिलोना' / 'भैंस का बिलोना'
+  availableTypes?: string; // e.g. 'कच्ची घानी (Cold Pressed)' or 'गाय का बिलोना' / 'भैंस का बिलोना'
   sourcingNote?: string; // e.g. 'राजस्थान की 100% सॉर्टेक्स साफ सरसों'
   shortDesc: string;
   description: string;

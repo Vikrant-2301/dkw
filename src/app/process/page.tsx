@@ -3,168 +3,267 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { 
-  FiCheckCircle, 
-  FiMapPin, 
-  FiPhone,
-  FiClock,
-  FiExternalLink
-} from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiClock, FiMapPin, FiPhone, FiSlash } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
+
+const PHONE = '9599207645';
+const MAPS = 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7';
+const WA = `https://wa.me/91${PHONE}?text=Hello%20Delhi%20Kolhu%20Wale,%20I%20want%20to%20order`;
+
+const OIL_STEPS = [
+  {
+    n: '01',
+    t: 'Sort',
+    h: 'छँटाई',
+    d: 'Native Rajasthan mustard goes through electronic Sortex cleaning. Every seed is inspected to remove dust, stones and damaged seeds.',
+  },
+  {
+    n: '02',
+    t: 'Cold-press',
+    h: 'कच्ची घानी',
+    d: 'The seed is pressed slowly on our kacchi ghani, with no artificial heat, no hexane and no acid bleaching.',
+  },
+  {
+    n: '03',
+    t: 'Pour',
+    h: 'भराई',
+    d: 'Fresh oil is bottled in front of you. Clear, pure and free from bitter aftertaste.',
+  },
+];
+
+const GHEE_STEPS = [
+  { n: '1', t: 'Culture', d: 'Milk is set into whole curd inside terracotta clay pots (मिट्टी की हांड़ी).' },
+  { n: '2', t: 'Churn', d: 'The curd is churned both ways with a traditional bilona mathani.' },
+  { n: '3', t: 'Separate', d: 'Fresh cultured makkhan (butter) is lifted out of the churn.' },
+  { n: '4', t: 'Simmer', d: 'The butter is gently simmered into golden, aromatic danedar ghee.' },
+];
+
+const NEVER = [
+  { t: 'No hexane', h: 'कोई केमिकल सॉल्वेंट नहीं' },
+  { t: 'No acid bleaching', h: 'कोई एसिड ब्लीचिंग नहीं' },
+  { t: 'No palm oil', h: 'पाम ऑयल नहीं' },
+  { t: 'No artificial heat', h: 'कोई बनावटी गर्मी नहीं' },
+];
+
+const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) => (
+  <span
+    className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] ${
+      dark ? 'text-[#FFC72C]' : 'text-[#C8102E]'
+    }`}
+  >
+    <span className={`h-[3px] w-8 rounded-full ${dark ? 'bg-[#FFC72C]' : 'bg-[#C8102E]'}`} />
+    {children}
+  </span>
+);
 
 export default function ProcessPage() {
   return (
-    <div className="space-y-14 pb-16">
-      {/* Header Hero */}
-      <section className="relative bg-gradient-to-r from-stone-900 via-stone-850 to-red-950 text-white py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
-            100% Honest Craftsmanship • Zero Chemicals
-          </div>
-          <h1 className="text-2xl sm:text-5xl font-black font-serif leading-tight">
-            Our Traditional Process: Kolhu, Kacchi Ghani &amp; Bilona Ghee
+    <div className="bg-white text-stone-900 overflow-x-hidden">
+      {/* ───────── HERO ───────── */}
+      <section className="relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_top,#9b1420_0%,#5a0a10_55%,#350408_100%)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black text-white/[0.04] whitespace-nowrap leading-none text-[22vw] sm:text-[15vw]"
+        >
+          हमारा तरीका
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 pt-12 sm:pt-16 pb-16 sm:pb-24 text-center">
+          <Eyebrow dark>100% honest craft · zero chemicals</Eyebrow>
+          <h1 className="mt-4 font-serif font-black leading-[1.05] tracking-tight text-[clamp(2rem,6.5vw,4.25rem)]">
+            Our process, <span className="italic text-[#FFC72C]">in plain sight.</span>
           </h1>
-          <p className="text-lg sm:text-2xl text-amber-300 font-bold font-sans">
+          <p className="mt-4 text-base sm:text-xl lg:text-2xl font-extrabold text-[#FFC72C]/95">
             आँखों के सामने निकलता, भरोसे से बिकता है
           </p>
-          <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            At Delhi Kolhu Wale, our doors are open every single day. See how we turn 100% Sortex cleaned Rajasthan mustard and earthen clay-pot curd into pure nutrition.
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-white/80">
+            Our doors are open every single day. See how 100% Sortex-cleaned Rajasthan mustard and
+            earthen clay-pot curd become pure oil and ghee.
           </p>
-        </div>
-      </section>
-
-      {/* Part 1: Lakdi Ka Kolhu & Kacchi Ghani */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 relative aspect-4/3 rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400/40">
-            <Image
-              src="/images/process_live.jpg"
-              alt="Lakdi Ki Ghani and Kacchi Ghani extraction in Delhi"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
-              <span className="text-amber-200 text-xs font-bold">
-                A1/10 Krishna Nagar, Delhi • Live extraction in front of customers
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 text-red-700 text-xs font-bold uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full border border-red-200">
-              Two Authentic Extraction Methods
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 font-serif">
-              Wood-Pressed (लकड़ी का कोल्हू) &amp; Cold-Pressed (कच्ची घानी)
-            </h2>
-            <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              We exclusively use <strong>100% Sortex Cleaned Native Rajasthan Mustard (राजस्थान की सॉर्टेक्स सरसों)</strong>. The electronic Sortex process inspects every individual seed to remove dust, stones, and damaged seeds, ensuring the oil is clear, pure, and free from bitter aftertaste.
-            </p>
-            <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              Customers can choose between our <strong>Traditional Wooden Kolhu (Lakdi Ki Ghani)</strong> or <strong>Standard Cold-Pressed (Kacchi Ghani)</strong> methods. Both extract oil slowly without artificial heat, chemical solvents (hexane), or acid bleaching.
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                <FiCheckCircle className="text-green-700 w-5 h-5 mb-1" />
-                <span className="block text-sm font-bold text-stone-900">Rajasthan Sortex Seeds</span>
-                <span className="text-xs text-stone-600">राजस्थान की 100% सॉर्टेक्स सरसों</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                <FiCheckCircle className="text-green-700 w-5 h-5 mb-1" />
-                <span className="block text-sm font-bold text-stone-900">100% Pure &amp; Honest</span>
-                <span className="text-xs text-stone-600">Zero chemicals, zero palm oil</span>
-              </div>
-            </div>
+          <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href="#oil"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC72C] px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#5A0A10] transition hover:bg-white"
+            >
+              Cold-pressed oil <FiArrowRight />
+            </a>
+            <a
+              href="#bilona"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/70 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-widest transition hover:bg-white hover:text-[#5A0A10]"
+            >
+              Bilona ghee <FiArrowRight />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Part 2: Clay Pot Bilona Ghee (Cow & Buffalo) */}
-      <section className="py-14 bg-stone-900 text-white" id="bilona">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30">
-                Traditional Vedic Bilona Craft
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-white">
-                Desi Cow &amp; Murrah Buffalo Bilona Ghee (देसी बिलोना घी)
-              </h2>
-              <p className="text-stone-300 text-xs sm:text-sm leading-relaxed">
-                Industrial ghee brands make ghee by separating raw cream with centrifugal machines and boiling it. That is NOT authentic Bilona Ghee.
-              </p>
-              <p className="text-stone-300 text-xs sm:text-sm leading-relaxed">
-                At Delhi Kolhu Wale, we culture milk into whole curd inside terracotta clay pots (मिट्टी की हांड़ी). The curd is churned bi-directionally with a wooden mathani to separate fresh cultured makkhan (butter), which is then gently simmered into golden, aromatic Danedar ghee.
-              </p>
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-amber-200 font-semibold">
-                ✓ Available in both Pure Desi Cow Ghee and Pure Murrah Buffalo Ghee.
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 relative aspect-4/3 rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400/40">
+      {/* ───────── OIL ───────── */}
+      <section id="oil" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-16">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6 lg:sticky lg:top-24">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-[#5A0A10] shadow-[8px_8px_0_#FFC72C]">
               <Image
-                src="/images/bilona_tradition.jpg"
-                alt="Traditional clay-pot Bilona Ghee hand-churning"
+                src="/images/process_live.jpg"
+                alt="Live cold-press mustard oil extraction in Delhi"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
+                priority
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#5A0A10]/85 via-transparent to-transparent" />
+              <p className="absolute bottom-4 left-4 right-4 text-xs sm:text-sm font-bold text-white">
+                A1/10 Krishna Nagar, Delhi · live extraction in front of customers
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <Eyebrow>Cold-pressed oil</Eyebrow>
+            <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-black leading-[1.05] text-[#5A0A10]">
+              Traditional <span className="italic text-[#C8102E]">कच्ची घानी.</span>
+            </h2>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-600">
+              We use only <strong className="text-stone-900">100% Sortex-cleaned native Rajasthan mustard</strong>{' '}
+              (राजस्थान की सॉर्टेक्स सरसों), pressed slowly without artificial heat.
+            </p>
+
+            <ol className="mt-8 divide-y-2 divide-[#5A0A10] border-y-2 border-[#5A0A10]">
+              {OIL_STEPS.map((s) => (
+                <li key={s.n} className="grid grid-cols-[auto_1fr] items-start gap-x-5 py-5 sm:py-6">
+                  <span className="font-serif text-4xl sm:text-5xl font-black leading-none text-[#C8102E]">
+                    {s.n}
+                  </span>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-[#5A0A10]">
+                      {s.t} <span className="text-base font-bold text-[#C8102E]">· {s.h}</span>
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-stone-600">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── NEVER BAND ───────── */}
+      <section className="bg-[#FFC72C] text-[#5A0A10]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h2 className="text-center font-serif text-2xl sm:text-4xl font-black leading-tight">
+            What you will <span className="italic text-[#C8102E]">never</span> find in it.
+          </h2>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {NEVER.map((n) => (
+              <div key={n.t} className="rounded-3xl bg-white p-4 sm:p-6 shadow-sm">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#C8102E] text-white">
+                  <FiSlash className="h-5 w-5" />
+                </span>
+                <div className="mt-4 font-serif text-lg sm:text-xl font-black leading-tight">{n.t}</div>
+                <div className="mt-1 text-xs font-semibold text-stone-500">{n.h}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── BILONA GHEE ───────── */}
+      <section id="bilona" className="bg-[#5A0A10] text-white scroll-mt-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6 space-y-5">
+              <Eyebrow dark>Vedic bilona craft</Eyebrow>
+              <h2 className="font-serif text-3xl sm:text-5xl font-black leading-[1.05]">
+                Hand-churned, <span className="italic text-[#FFC72C]">clay-pot ghee.</span>
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-white/75">
+                Many industrial ghee brands separate raw cream with centrifugal machines and boil it. That
+                is not authentic bilona ghee. Ours follows the old method, step by step.
+              </p>
+
+              <ol className="grid gap-3 sm:grid-cols-2">
+                {GHEE_STEPS.map((s) => (
+                  <li key={s.n} className="rounded-2xl border border-[#FFC72C]/30 bg-white/5 p-4">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FFC72C] font-serif text-sm font-black text-[#5A0A10]">
+                        {s.n}
+                      </span>
+                      <h3 className="font-serif text-lg font-extrabold">{s.t}</h3>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{s.d}</p>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+                <span className="rounded-full bg-[#FFC72C] px-4 py-2 text-[#5A0A10]">Desi Cow Ghee</span>
+                <span className="rounded-full bg-[#FFC72C] px-4 py-2 text-[#5A0A10]">Murrah Buffalo Ghee</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-[#FFC72C]/60">
+                <Image
+                  src="/images/bilona_tradition.jpg"
+                  alt="Traditional clay-pot bilona ghee hand-churning"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Part 3: Visit Store in Krishna Nagar */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-amber-50 rounded-3xl p-8 sm:p-12 border border-amber-200 text-center space-y-6">
-          <span className="text-xs font-bold uppercase tracking-widest text-red-700 bg-red-100 px-3 py-1 rounded-full">
-            Open Store • Complete Trust
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 font-serif">
-            Visit Our Store &amp; Watch Your Oil Extracted Live
+      {/* ───────── VISIT ───────── */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="overflow-hidden rounded-[2rem] bg-[#C8102E] p-6 text-center text-white shadow-2xl sm:p-12">
+          <Eyebrow dark>Open store · complete trust</Eyebrow>
+          <h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl sm:text-5xl font-black leading-[1.05]">
+            Come watch your oil <span className="italic text-[#FFC72C]">pressed live.</span>
           </h2>
-          <p className="text-stone-700 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
-            You are warmly invited to bring your family, inspect the raw seeds, watch the wooden Kolhu rotate, and take home fresh oil bottled in front of your eyes.
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-white/85">
+            Bring your family, inspect the raw seeds, watch the cold-press ghani turn, and take home fresh
+            oil bottled in front of your eyes.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-left max-w-4xl mx-auto">
-            <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
-              <FiMapPin className="text-red-700 w-5 h-5 mb-2" />
-              <h4 className="font-bold text-sm text-stone-900">Store Address (दुकान का पता)</h4>
-              <p className="text-xs text-stone-600 mt-1">A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi - 110051</p>
-            </div>
-
-            <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
-              <FiClock className="text-red-700 w-5 h-5 mb-2" />
-              <h4 className="font-bold text-sm text-stone-900">Timings (समय)</h4>
-              <p className="text-xs text-stone-600 mt-1">Open Daily: 9:00 AM – 11:00 PM (Monday to Sunday)</p>
-            </div>
-
-            <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
-              <FiPhone className="text-red-700 w-5 h-5 mb-2" />
-              <h4 className="font-bold text-sm text-stone-900">Helpline &amp; WhatsApp</h4>
-              <p className="text-xs text-stone-600 mt-1">+91 9599207645 (Same-day free delivery &lt;15km)</p>
-            </div>
+          <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left sm:grid-cols-3 sm:gap-4">
+            {[
+              { icon: FiMapPin, t: 'Store address', d: 'A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051' },
+              { icon: FiClock, t: 'Timings', d: 'Open daily, 9:00 AM – 11:00 PM (Monday to Sunday)' },
+              { icon: FiPhone, t: 'Helpline & WhatsApp', d: `+91 ${PHONE} · Same-day free delivery under 15 km` },
+            ].map(({ icon: Icon, t, d }) => (
+              <div key={t} className="rounded-3xl bg-white p-5 text-[#5A0A10]">
+                <Icon className="h-5 w-5 text-[#C8102E]" />
+                <h3 className="mt-3 text-sm font-extrabold">{t}</h3>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-stone-600">{d}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <a
-              href="https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7"
+              href={MAPS}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC72C] px-7 py-3.5 text-xs font-extrabold uppercase tracking-widest text-[#5A0A10] transition hover:bg-white"
             >
-              <span>View Google Maps Location</span>
-              <FiExternalLink className="w-3.5 h-3.5" />
+              <FiMapPin /> Get directions <FiArrowUpRight />
             </a>
             <Link
               href="/shop"
-              className="px-6 py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs uppercase tracking-wider shadow"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/70 px-7 py-3.5 text-xs font-bold uppercase tracking-widest transition hover:bg-white hover:text-[#C8102E]"
             >
-              Shop All Products
+              Shop all products <FiArrowRight />
             </Link>
+            <a
+              href={WA}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5A0A10] px-7 py-3.5 text-xs font-bold uppercase tracking-widest transition hover:bg-black"
+            >
+              <FaWhatsapp className="text-base" /> WhatsApp
+            </a>
           </div>
         </div>
       </section>

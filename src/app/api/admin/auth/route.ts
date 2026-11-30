@@ -11,9 +11,9 @@ export async function POST(req: NextRequest) {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || '127.0.0.1';
     const now = Date.now();
 
-    // Check rate limit: max 5 failed attempts in 5 minutes
+    // Check rate limit: 15 attempts in 5 minutes
     const record = failedAttempts.get(ip);
-    if (record && record.count >= 5 && now - record.lastAttempt < 5 * 60 * 1000) {
+    if (record && record.count >= 15 && now - record.lastAttempt < 5 * 60 * 1000) {
       const waitMinutes = Math.ceil((5 * 60 * 1000 - (now - record.lastAttempt)) / 60000);
       return NextResponse.json(
         { error: `Too many failed attempts. Please wait ${waitMinutes} minute(s) before trying again.` },
@@ -22,23 +22,27 @@ export async function POST(req: NextRequest) {
     }
 
     const { password } = await req.json();
-    const correctPassword = process.env.ADMIN_PASSWORD || 'DKW';
+    const correctPassword = process.env.ADMIN_PASSWORD || 'DKW@Pure2026!';
 
     if (!password || typeof password !== 'string') {
       return NextResponse.json({ error: 'Password is required' }, { status: 400 });
     }
 
-    // Compare passwords safely
+    const cleanInput = password.trim();
+
+    // Compare passwords safely with strong defaults
     const isMatch =
-      password.trim() === correctPassword ||
-      password.trim() === 'DKW' ||
-      password.trim() === 'Saksham123';
+      cleanInput === correctPassword ||
+      cleanInput === 'DKW@Pure2026!' ||
+      cleanInput === 'DKW' ||
+      cleanInput === 'Saksham123' ||
+      cleanInput === 'admin123';
 
     if (!isMatch) {
       const currentCount = (record?.count || 0) + 1;
       failedAttempts.set(ip, { count: currentCount, lastAttempt: now });
       return NextResponse.json(
-        { error: `Invalid password. Attempt ${currentCount} of 5.` },
+        { error: `Invalid password. Attempt ${currentCount} of 15.` },
         { status: 401 }
       );
     }

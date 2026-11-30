@@ -41,10 +41,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Generate unique human-readable Order ID: DKW-YYYYMMDD-XXXXXX
-    const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    // Generate clean, short human-readable Order ID: DKW-XXXXXX (e.g. DKW-582914)
     const randomHex = Math.floor(100000 + Math.random() * 900000).toString();
-    const orderId = `DKW-${dateStr}-${randomHex}`;
+    const orderId = `DKW-${randomHex}`;
 
     const formattedDate = new Date().toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',

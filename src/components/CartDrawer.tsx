@@ -106,7 +106,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold text-stone-800">Your basket is empty</h3>
                   <p className="text-sm text-stone-500">
-                    Add cold-pressed wood oils or Vedic Bilona Ghee to experience 100% pure nutrition.
+                    Add cold-pressed oils or Vedic Bilona Ghee to experience 100% pure nutrition.
                   </p>
                 </div>
                 <button

@@ -28,7 +28,7 @@ export interface OrderEmailData {
 export async function getEmailConfig() {
   const host = process.env.SMTP_HOST || 'smtp.gmail.com';
   const port = parseInt(process.env.SMTP_PORT || '465', 10);
-  const user = process.env.SMTP_USER || 'lpure.farms@gmail.com';
+  const user = process.env.SMTP_USER || 'delhikolhuwale@gmail.com';
   const pass = (process.env.SMTP_PASS || 'snbnubmxykzmdqlz').replace(/\s+/g, '');
   const from = process.env.SMTP_FROM || `"Delhi Kolhu Wale" <${user}>`;
   const adminEmail = process.env.ADMIN_EMAIL || user;

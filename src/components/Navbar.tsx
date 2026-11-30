@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { DKWLogo } from './DKWLogo';
 import { useCart } from '@/context/CartContext';
-import { PRODUCTS } from '@/data/products';
+import { useLiveProducts } from '@/hooks/useLiveProducts';
 import { 
   FiShoppingBag, 
   FiSearch, 
@@ -21,6 +21,7 @@ import Image from 'next/image';
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { totalItems, subtotal, setIsCartOpen } = useCart();
+  const { products } = useLiveProducts();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -36,7 +37,7 @@ export const Navbar: React.FC = () => {
 
   // Filter products for search modal
   const filteredProducts = searchQuery.trim()
-    ? PRODUCTS.filter(
+    ? products.filter(
         (p) =>
           p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.hindiName.includes(searchQuery) ||

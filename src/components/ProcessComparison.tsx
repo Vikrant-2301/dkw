@@ -8,9 +8,9 @@ export const ProcessComparison: React.FC = () => {
   const comparisonData = [
     {
       parameter: 'Extraction Machine',
-      dkw: 'Lakdi Ki Ghani (Wood Mortar & Pestle at 14 RPM)',
+      dkw: 'Traditional Cold-Pressed Ghani (Slow RPM Extraction)',
       refined: 'Industrial Steel Screw Expellers at 10,000+ RPM',
-      benefit: 'Wood absorbs friction heat, preventing oxidation',
+      benefit: 'Low friction speed prevents heat and nutrient oxidation',
     },
     {
       parameter: 'Operating Temperature',
@@ -57,10 +57,10 @@ export const ProcessComparison: React.FC = () => {
           Know The Truth About What You Eat
         </span>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 mt-3 font-serif">
-          DKW Wooden Kolhu vs Commercial Refined Oil
+          DKW Cold-Pressed Oils vs Commercial Refined Oil
         </h2>
         <p className="text-stone-600 mt-2 text-xs sm:text-base leading-relaxed">
-          Refined oils look transparent because they are chemically bleached with acid and solvents. Discover why switching to authentic Lakdi Ki Ghani is the single greatest health upgrade for your household.
+          Refined oils look transparent because they are chemically bleached with acid and solvents. Discover why switching to authentic Cold-Pressed Kacchi Ghani is the single greatest health upgrade for your household.
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export const ProcessComparison: React.FC = () => {
                 <th className="py-5 px-6 bg-gradient-to-r from-amber-50 to-amber-100 font-black text-red-800 text-sm sm:text-base uppercase tracking-wider w-3/8 border-x-2 border-amber-400">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-green-600" />
-                    <span>DKW Wooden Kolhu (Lakdi Ghani)</span>
+                    <span>DKW Cold-Pressed (Kacchi Ghani)</span>
                   </div>
                 </th>
                 <th className="py-5 px-6 bg-stone-100 font-bold text-stone-500 text-xs sm:text-sm uppercase tracking-wider w-3/8">
@@ -144,7 +144,7 @@ export const ProcessComparison: React.FC = () => {
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
                   <FiCheck className="text-green-700 stroke-[3]" />
-                  <span>DKW Wooden Kolhu:</span>
+                  <span>DKW Cold-Pressed Ghani:</span>
                 </div>
                 <p className="text-xs font-semibold text-stone-800 pl-4">{row.dkw}</p>
               </div>
