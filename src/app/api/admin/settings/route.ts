@@ -4,36 +4,52 @@ import { SITE_CONFIG } from '@/config/site';
 
 export const dynamic = 'force-dynamic';
 
+const DEFAULT_SETTINGS = {
+  storeName: SITE_CONFIG.name,
+  hindiTagline: SITE_CONFIG.hindiTagline,
+  englishTagline: SITE_CONFIG.tagline,
+  phone: SITE_CONFIG.contact.phone,
+  whatsapp: SITE_CONFIG.contact.whatsapp,
+  email: SITE_CONFIG.contact.email,
+  hours: SITE_CONFIG.contact.hours,
+  address: SITE_CONFIG.address.full,
+  mapUrl: SITE_CONFIG.address.mapUrl,
+  freeDeliveryAbove: SITE_CONFIG.delivery.freeShippingThreshold,
+  deliveryFee: SITE_CONFIG.delivery.standardShippingFee,
+  bannerAnnouncement:
+    'आँखों के सामने निकलता भरोसे से बिकता है • 100% Sortex Rajasthan Mustard • Free Delivery up to 15km',
+  siteImages: {
+    aboutHero: '/images/hero.jpg',
+    processLive: '/images/process_live.jpg',
+    bilonaTradition: '/images/bilona_tradition.jpg',
+    shopFront: '/images/shop.png',
+    logo: '/logo.png',
+  },
+};
+
 export async function GET() {
   try {
     const settingsCol = await getSettingsCollection();
     const doc = await settingsCol.findOne({ key: 'site_settings' });
 
-    if (doc?.settings) {
-      return NextResponse.json({
-        success: true,
-        settings: doc.settings,
-      });
-    }
+    const merged = doc?.settings
+      ? {
+          ...DEFAULT_SETTINGS,
+          ...doc.settings,
+          siteImages: {
+            ...DEFAULT_SETTINGS.siteImages,
+            ...(doc.settings.siteImages || {}),
+          },
+        }
+      : DEFAULT_SETTINGS;
 
-    // Default fallback
-    return NextResponse.json({
-      success: true,
-      settings: {
-        storeName: SITE_CONFIG.name,
-        hindiTagline: SITE_CONFIG.hindiTagline,
-        englishTagline: SITE_CONFIG.tagline,
-        phone: SITE_CONFIG.contact.phone,
-        whatsapp: SITE_CONFIG.contact.whatsapp,
-        email: SITE_CONFIG.contact.email,
-        hours: SITE_CONFIG.contact.hours,
-        address: SITE_CONFIG.address.full,
-        mapUrl: SITE_CONFIG.address.mapUrl,
-        freeDeliveryAbove: SITE_CONFIG.delivery.freeShippingThreshold,
-        deliveryFee: SITE_CONFIG.delivery.standardShippingFee,
-        bannerAnnouncement: 'आँखों के सामने निकलता भरोसे से बिकता है • 100% Sortex Rajasthan Mustard • Free Delivery up to 15km',
+    return NextResponse.json(
+      {
+        success: true,
+        settings: merged,
       },
-    });
+      { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+    );
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : String(error);
     return NextResponse.json({ error: msg }, { status: 500 });

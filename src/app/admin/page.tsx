@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Product, Coupon } from '@/types';
 import { mutateLiveProducts } from '@/hooks/useLiveProducts';
+import { mutateSiteSettings } from '@/hooks/useSiteSettings';
 import {
   FiPackage,
   FiShoppingBag,
@@ -781,6 +782,9 @@ export default function AdminPage() {
       logo: '/logo.png',
     },
   });
+  useEffect(() => {
+    mutateSiteSettings(siteSettings);
+  }, [siteSettings]);
   const [settingsSaving, setSettingsSaving] = useState(false);
 
   useEffect(() => {
@@ -883,7 +887,7 @@ export default function AdminPage() {
 
   const fetchSettings = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/settings');
+      const res = await fetch('/api/admin/settings', { cache: 'no-store' });
       const data = await res.json();
       if (data.success && data.settings) {
         setSiteSettings((prev) => ({

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { 
   FiX, 
   FiTrash2, 
@@ -41,7 +42,8 @@ export const CartDrawer: React.FC = () => {
     setCouponStatus(res);
   };
 
-  const freeShippingThreshold = 799;
+  const { settings } = useSiteSettings();
+  const freeShippingThreshold = settings.freeDeliveryAbove ?? 799;
   const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
   const amountNeeded = Math.max(0, freeShippingThreshold - subtotal);
 

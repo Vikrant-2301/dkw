@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 interface DKWLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -15,6 +18,8 @@ export const DKWLogo: React.FC<DKWLogoProps> = ({
   className = '',
   theme = 'original',
 }) => {
+  const { settings } = useSiteSettings();
+  const logoSrc = settings.siteImages?.logo || '/logo.png';
   const sizeMap = {
     sm: { imgClass: 'w-7 h-7 sm:w-8 sm:h-8', text: 'text-xs sm:text-sm', sub: 'text-[8px] sm:text-[9px]' },
     md: { imgClass: 'w-8 h-8 sm:w-11 sm:h-11', text: 'text-[13px] sm:text-base xl:text-xl', sub: 'text-[8px] sm:text-[10px]' },
@@ -37,8 +42,8 @@ export const DKWLogo: React.FC<DKWLogoProps> = ({
         >
           <div className="w-full h-full bg-white rounded-[7px] sm:rounded-[10px] flex items-center justify-center p-0.5 overflow-hidden">
             <Image
-              src="/logo.png"
-              alt="DKW Delhi Kolhu Wale Logo"
+              src={logoSrc}
+              alt={`${settings.storeName} Logo`}
               width={44}
               height={44}
               className="w-full h-full object-contain transform group-hover:scale-105 transition-transform"

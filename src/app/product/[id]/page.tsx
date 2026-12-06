@@ -111,7 +111,7 @@ export default function ProductDetailPage() {
   const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 4);
 
   const perks = [
-    { icon: FiTruck, t: '15km Same-Day फ्री डिलीवरी' },
+    { icon: FiTruck, t: '15km फ्री होम डिलीवरी' },
     { icon: FiShield, t: '100% शुद्धता की गारंटी' },
     {
       icon: FiAward,
@@ -452,7 +452,7 @@ export default function ProductDetailPage() {
                   )}
                   <p className="border-t border-dashed border-stone-300 pt-3 text-stone-600">
                     Visit our shop at <strong>A1/10, Main Road Krishna Nagar, Delhi - 110051</strong> to watch
-                    your batch extracted live. Same-day free home delivery available up to 15 km in Delhi NCR.
+                    your batch extracted live. Free home delivery available up to 15 km in Delhi NCR.
                   </p>
                 </div>
               </div>

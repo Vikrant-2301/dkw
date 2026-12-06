@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { DKWLogo } from './DKWLogo';
 import { useCart } from '@/context/CartContext';
 import { useLiveProducts } from '@/hooks/useLiveProducts';
+import { useSiteSettings, telHref, waHref } from '@/hooks/useSiteSettings';
 import { 
   FiShoppingBag, 
   FiSearch, 
@@ -22,6 +23,7 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { totalItems, subtotal, setIsCartOpen } = useCart();
   const { products } = useLiveProducts();
+  const { settings } = useSiteSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,26 +65,22 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-1.5 min-w-0 flex-1">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0" />
             <span className="font-bold tracking-wide text-amber-200 truncate">
-              आँखों के सामने निकलता भरोसे से बिकता है
-            </span>
-            <span className="hidden md:inline text-amber-400/50">•</span>
-            <span className="hidden md:inline text-stone-300 font-medium">
-              100% Sortex Rajasthan Mustard • Free Delivery up to 15km
+              {settings.bannerAnnouncement || settings.hindiTagline}
             </span>
           </div>
 
           {/* Quick Contacts */}
           <div className="flex items-center gap-2 sm:gap-3.5 text-[10px] sm:text-xs text-stone-300 flex-shrink-0">
             <a
-              href="tel:9599207645"
+              href={telHref(settings.phone)}
               className="flex items-center gap-1 hover:text-amber-300 font-semibold transition-colors"
             >
               <FiPhone className="text-amber-400 w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>9599207645</span>
+              <span>{settings.phone}</span>
             </a>
             <span className="text-stone-600 hidden xs:inline">|</span>
             <a
-              href="https://wa.me/919599207645"
+              href={waHref(settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden xs:flex items-center gap-1 text-green-400 hover:text-green-300 font-semibold transition-colors"
@@ -92,7 +90,7 @@ export const Navbar: React.FC = () => {
             </a>
             <span className="text-stone-600 hidden lg:inline">|</span>
             <a
-              href="https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7"
+              href={settings.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden lg:flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-medium"
@@ -206,14 +204,14 @@ export const Navbar: React.FC = () => {
 
             <div className="pt-3 border-t border-stone-100 flex flex-col gap-2">
               <a
-                href="tel:9599207645"
+                href={telHref(settings.phone)}
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-stone-100 text-stone-800 font-bold text-xs"
               >
                 <FiPhone className="text-red-700" />
-                <span>Call Helpline: +91 9599207645</span>
+                <span>Call Helpline: {settings.phone}</span>
               </a>
               <a
-                href="https://wa.me/919599207645"
+                href={waHref(settings.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-green-600 text-white font-bold text-xs shadow"

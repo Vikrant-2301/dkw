@@ -89,7 +89,7 @@ function ShopContent() {
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold">
             <FiTruck className="text-[#FFC72C]" />
-            Free same-day delivery within 15 km, Delhi NCR
+            Free home delivery within 15 km, Delhi NCR
           </div>
         </div>
       </section>

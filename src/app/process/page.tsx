@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight, FiClock, FiMapPin, FiPhone, FiSlash } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const PHONE = '9599207645';
 const MAPS = 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7';
@@ -57,6 +58,7 @@ const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?:
 );
 
 export default function ProcessPage() {
+  const { settings } = useSiteSettings();
   return (
     <div className="bg-white text-stone-900 overflow-x-hidden">
       {/* ───────── HERO ───────── */}
@@ -229,9 +231,9 @@ export default function ProcessPage() {
 
           <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left sm:grid-cols-3 sm:gap-4">
             {[
-              { icon: FiMapPin, t: 'Store address', d: 'A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051' },
-              { icon: FiClock, t: 'Timings', d: 'Open daily, 9:00 AM – 11:00 PM (Monday to Sunday)' },
-              { icon: FiPhone, t: 'Helpline & WhatsApp', d: `+91 ${PHONE} · Same-day free delivery under 15 km` },
+              { icon: FiMapPin, t: 'Store address', d: settings.address },
+              { icon: FiClock, t: 'Timings', d: settings.hours },
+              { icon: FiPhone, t: 'Helpline & WhatsApp', d: `${settings.phone} · Free delivery under 15 km` },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="rounded-3xl bg-white p-5 text-[#5A0A10]">
                 <Icon className="h-5 w-5 text-[#C8102E]" />

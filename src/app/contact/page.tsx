@@ -12,6 +12,7 @@ import {
   FiTruck,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import { useSiteSettings, telHref, waHref } from '@/hooks/useSiteSettings';
 
 const PHONE = '9599207645';
 const MAPS = 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7';
@@ -39,6 +40,7 @@ const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?:
 );
 
 export default function ContactPage() {
+  const { settings } = useSiteSettings();
   const [submitted, setSubmitted] = useState(false);
   const [waLink, setWaLink] = useState('');
   const [formData, setFormData] = useState({
@@ -134,7 +136,7 @@ export default function ContactPage() {
                 <div>
                   <div className="font-bold">Address</div>
                   <p className="mt-0.5 leading-relaxed text-white/75">
-                    A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051
+                    {settings.address}
                   </p>
                 </div>
               </li>
@@ -144,7 +146,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <div className="font-bold">Visiting hours</div>
-                  <p className="mt-0.5 text-white/75">Open daily, 9:00 AM – 11:00 PM</p>
+                  <p className="mt-0.5 text-white/75">{settings.hours}</p>
                 </div>
               </li>
               <li className="flex items-start gap-4">
@@ -153,7 +155,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <div className="font-bold">Delivery</div>
-                  <p className="mt-0.5 text-white/75">15 किमी के दायरे में Same-Day फ्री होम डिलीवरी</p>
+                  <p className="mt-0.5 text-white/75">15 किमी के दायरे में फ्री होम डिलीवरी</p>
                 </div>
               </li>
               <li className="flex items-start gap-4">
@@ -163,10 +165,10 @@ export default function ContactPage() {
                 <div className="min-w-0">
                   <div className="font-bold">Email</div>
                   <a
-                    href="mailto:delhikolhuwale@gmail.com"
+                    href={`mailto:${settings.email}`}
                     className="mt-0.5 block break-all text-white/75 hover:text-[#FFC72C]"
                   >
-                    delhikolhuwale@gmail.com
+                    {settings.email}
                   </a>
                 </div>
               </li>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { CATEGORIES, TESTIMONIALS, FAQS } from '@/data/products';
 import { useLiveProducts } from '@/hooks/useLiveProducts';
+import { useSiteSettings, telHref, waHref } from '@/hooks/useSiteSettings';
 import { ProductCard } from '@/components/ProductCard';
 import {
   FiArrowRight,
@@ -86,7 +87,7 @@ const STEPS = [
     n: '04',
     t: 'Deliver',
     h: 'डिलीवरी',
-    d: 'Free same-day home delivery within 15 km across Delhi NCR, or pick it up in the shop.',
+    d: 'Free home delivery within 15 km across Delhi NCR, or pick it up in the shop.',
   },
 ];
 
@@ -104,8 +105,12 @@ const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?:
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const { products } = useLiveProducts();
+  const { settings } = useSiteSettings();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
+
+  const waLink = waHref(settings.whatsapp, `Hello ${settings.storeName}, I want to order pure cold pressed oil and ghee`);
+  const telLink = telHref(settings.phone);
 
   useEffect(() => {
     const check = () => {
@@ -180,7 +185,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-4 text-base sm:text-xl lg:text-2xl font-extrabold text-[#FFC72C]/95">
-            आँखों के सामने निकलता, भरोसे से बिकता है
+            {settings.hindiTagline}
           </p>
 
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-white/80">
@@ -197,7 +202,7 @@ export default function HomePage() {
               <FiArrowRight className="transition group-hover:translate-x-1" />
             </Link>
             <a
-              href={WA}
+              href={waLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/70 px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-white transition hover:bg-white hover:text-[#5A0A10]"
@@ -224,7 +229,7 @@ export default function HomePage() {
                 />
                 {isOpen === null ? 'Open daily' : isOpen ? 'Open now' : 'Closed now'}
               </div>
-              <div className="text-sm font-extrabold leading-tight text-stone-900">9:00 AM – 11:00 PM</div>
+              <div className="text-sm font-extrabold leading-tight text-stone-900">{settings.hours}</div>
             </div>
           </div>
 
@@ -234,12 +239,12 @@ export default function HomePage() {
             </div>
             <div>
               <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-stone-500">Free delivery</div>
-              <div className="text-sm font-extrabold leading-tight text-stone-900">Same day · up to 15 km</div>
+              <div className="text-sm font-extrabold leading-tight text-stone-900">Up to 15 km · Delhi NCR</div>
             </div>
           </div>
 
           <a
-            href={MAPS}
+            href={settings.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 p-4 lg:p-5 min-w-0 transition hover:bg-[#FFF4F2]"
@@ -455,7 +460,7 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-2 overflow-hidden rounded-[2rem] bg-[#C8102E] text-white shadow-2xl">
           <div className="relative min-h-[260px] sm:min-h-[360px] lg:min-h-full">
             <Image
-              src="/images/process_live.jpg"
+              src={settings.siteImages?.processLive || '/images/process_live.jpg'}
               alt="Delhi Kolhu Wale live cold-press mustard oil extraction"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -476,21 +481,21 @@ export default function HomePage() {
             <ul className="space-y-4 text-sm sm:text-base">
               <li className="flex gap-3">
                 <FiMapPin className="mt-1 h-5 w-5 shrink-0 text-[#FFC72C]" />
-                <span>A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051</span>
+                <span>{settings.address}</span>
               </li>
               <li className="flex gap-3">
                 <FiClock className="mt-1 h-5 w-5 shrink-0 text-[#FFC72C]" />
-                <span>Open daily, 9:00 AM – 11:00 PM (Monday to Sunday)</span>
+                <span>{settings.hours}</span>
               </li>
               <li className="flex gap-3">
                 <FiTruck className="mt-1 h-5 w-5 shrink-0 text-[#FFC72C]" />
-                <span>Free same-day home delivery up to 15 km in Delhi NCR</span>
+                <span>Free home delivery up to 15 km in Delhi NCR</span>
               </li>
             </ul>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
-                href={MAPS}
+                href={settings.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC72C] px-6 py-3.5 text-xs font-extrabold uppercase tracking-widest text-[#5A0A10] hover:bg-white transition"
@@ -498,10 +503,10 @@ export default function HomePage() {
                 <FiMapPin /> Get directions
               </a>
               <a
-                href={`tel:${PHONE}`}
+                href={telLink}
                 className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/60 px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#C8102E] transition"
               >
-                <FiPhone /> {PHONE}
+                <FiPhone /> {settings.phone}
               </a>
             </div>
           </div>
@@ -544,11 +549,11 @@ export default function HomePage() {
             Switch to oil you can <span className="italic text-[#C8102E]">watch</span> being made.
           </h2>
           <p className="mt-5 text-sm sm:text-base text-[#5A0A10]/80 max-w-xl mx-auto">
-            Free same-day delivery across Delhi NCR up to 15 km. Call, message or walk in.
+            Free home delivery across Delhi NCR up to 15 km. Call, message or walk in.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href={WA}
+              href={waLink}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#C8102E] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest text-white hover:bg-[#5A0A10] transition"
@@ -556,10 +561,10 @@ export default function HomePage() {
               <FaWhatsapp className="text-lg" /> Order on WhatsApp
             </a>
             <a
-              href={`tel:${PHONE}`}
+              href={telLink}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5A0A10] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest hover:bg-[#5A0A10] hover:text-white transition"
             >
-              <FiPhone /> Call {PHONE}
+              <FiPhone /> Call {settings.phone}
             </a>
           </div>
         </div>

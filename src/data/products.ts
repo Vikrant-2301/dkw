@@ -559,8 +559,8 @@ export const TESTIMONIALS = [
     name: 'Rekha Sharma (रेखा शर्मा)',
     location: 'Laxmi Nagar, Delhi (लक्ष्मी नगर)',
     rating: 5,
-    english: 'Their Desi Cow Bilona Ghee has the exact golden danedar grain and aroma my grandmother used to make in our village. The taste on hot rotis is unmatched, and same-day free delivery within 15km makes ordering so convenient.',
-    hindi: 'गाय का बिलोना घी एकदम दानेदार और खुशबूदार है, जैसा गाँव में दादी बनाती थीं। बच्चों की रोटी पर लगाओ तो अलग ही स्वाद आता है। सबसे अच्छी बात कि 15 किमी में उसी दिन घर पर डिलीवरी मिल जाती है।',
+    english: 'Their Desi Cow Bilona Ghee has the exact golden danedar grain and aroma my grandmother used to make in our village. The taste on hot rotis is unmatched, and free home delivery within 15km makes ordering so convenient.',
+    hindi: 'गाय का बिलोना घी एकदम दानेदार और खुशबूदार है, जैसा गाँव में दादी बनाती थीं। बच्चों की रोटी पर लगाओ तो अलग ही स्वाद आता है। सबसे अच्छी बात कि 15 किमी में घर पर फ्री डिलीवरी मिल जाती है।',
     product: 'Pure Desi Cow Bilona Ghee'
   },
   {
@@ -592,6 +592,6 @@ export const FAQS = [
   },
   {
     q: 'What are the delivery terms and shop timings?',
-    a: 'Our store is open all 7 days from 9:00 AM to 11:00 PM. We provide Same-Day Free Home Delivery within 15 km in Delhi NCR on all orders. You can order online, call us, or WhatsApp on 9599207645.'
+    a: 'Our store is open all 7 days from 9:00 AM to 11:00 PM. We provide Free Home Delivery within 15 km in Delhi NCR on eligible orders. You can order online, call us, or WhatsApp on 9599207645.'
   }
 ];

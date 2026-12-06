@@ -29,6 +29,6 @@ export const SITE_CONFIG = {
     standardShippingFee: 80,
     region: 'Delhi NCR & Pan India',
     tagline: 'Free Home Delivery in Delhi NCR on orders above ₹799 (₹80 below ₹799)',
-    estimatedTime: 'Same-day or next-day delivery in Delhi NCR',
+    estimatedTime: 'Fast home delivery across Delhi NCR',
   },
 };

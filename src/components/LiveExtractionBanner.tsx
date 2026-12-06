@@ -58,7 +58,7 @@ export const LiveExtractionBanner: React.FC = () => {
               <div className="bg-white/5 backdrop-blur-xs p-4 rounded-xl border border-white/10">
                 <FiMapPin className="text-amber-400 w-6 h-6 mb-2" />
                 <h4 className="font-bold text-sm text-white">Delhi NCR Stores</h4>
-                <p className="text-xs text-stone-400 mt-1">Same-day home delivery or walk-in pickup.</p>
+                <p className="text-xs text-stone-400 mt-1">Home delivery across Delhi NCR or walk-in pickup.</p>
               </div>
             </div>
 

@@ -13,15 +13,12 @@ import {
   FiShield,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
-
-const PHONE = '9599207645';
-const MAPS = 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7';
-const WA = `https://wa.me/91${PHONE}?text=Hello%20Delhi%20Kolhu%20Wale,%20I%20want%20to%20order`;
+import { useSiteSettings, waHref } from '@/hooks/useSiteSettings';
 
 const STATS = [
   { v: '17', l: 'Pure products' },
   { v: '100%', l: 'Sortex Rajasthan mustard' },
-  { v: '15 km', l: 'Free same-day delivery' },
+  { v: '15 km', l: 'Free home delivery' },
   { v: '9–11', l: 'Open daily, AM to PM' },
 ];
 
@@ -60,6 +57,9 @@ const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?:
 );
 
 export default function AboutPage() {
+  const { settings } = useSiteSettings();
+  const waLink = waHref(settings.whatsapp, `Hello ${settings.storeName}, I want to order`);
+
   return (
     <div className="bg-white text-stone-900 overflow-x-hidden">
       {/* ───────── HERO ───────── */}
@@ -196,7 +196,7 @@ export default function AboutPage() {
             अपनी रसोई में लाएँ <span className="italic text-[#C8102E]">असली देशी शुद्धता</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base font-medium text-[#5A0A10]/80">
-            15 किलोमीटर के दायरे में Same-Day फ्री होम डिलीवरी उपलब्ध है। दुकान समय: सुबह 9am से रात 11pm।
+            15 किलोमीटर के दायरे में फ्री होम डिलीवरी उपलब्ध है। दुकान समय: {settings.hours}।
           </p>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link
@@ -206,7 +206,7 @@ export default function AboutPage() {
               सभी 17 उत्पाद देखें <FiArrowRight />
             </Link>
             <a
-              href={MAPS}
+              href={settings.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5A0A10] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest transition hover:bg-[#5A0A10] hover:text-white"
@@ -214,7 +214,7 @@ export default function AboutPage() {
               <FiMapPin /> दुकान पर आएँ <FiArrowUpRight />
             </a>
             <a
-              href={WA}
+              href={waLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5A0A10] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black"

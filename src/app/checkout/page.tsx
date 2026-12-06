@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import confetti from 'canvas-confetti';
 import {
   FiCheckCircle,

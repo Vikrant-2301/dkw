@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { DKWLogo } from './DKWLogo';
+import { useSiteSettings, telHref, waHref } from '@/hooks/useSiteSettings';
 import {
   FiArrowUpRight,
   FiCheckCircle,
@@ -23,7 +24,7 @@ const WA = `https://wa.me/91${PHONE}?text=Hello%20Delhi%20Kolhu%20Wale,%20I%20wa
 const TRUST = [
   { icon: FiCheckCircle, t: 'Live Extraction', h: 'आँखों के सामने पिराई' },
   { icon: FiShield, t: 'Rajasthan Sortex', h: '100% साफ छाँटी सरसों' },
-  { icon: FiTruck, t: 'Free Delivery', h: 'Same-day up to 15 km' },
+  { icon: FiTruck, t: 'Free Delivery', h: 'Up to 15 km in Delhi NCR' },
   { icon: FiHeart, t: 'Vedic Bilona Ghee', h: 'मिट्टी की हांड़ी का बिलोना घी' },
 ];
 
@@ -56,6 +57,13 @@ const ColHeading = ({ children }: { children: React.ReactNode }) => (
 const linkCls = 'text-sm text-white/70 transition-colors hover:text-[#FFC72C] break-words';
 
 export const Footer: React.FC = () => {
+  const { settings } = useSiteSettings();
+  const waLink = waHref(
+    settings.whatsapp,
+    `Hello ${settings.storeName}, I want to order pure cold-pressed oil and bilona ghee.`
+  );
+  const telLink = telHref(settings.phone);
+
   return (
     <>
       <footer className="relative overflow-hidden bg-[#4a080d] text-white">
@@ -87,12 +95,12 @@ export const Footer: React.FC = () => {
                 Buffalo Vedic Bilona Ghee.
               </p>
               <p className="font-serif text-lg font-bold italic leading-snug text-[#FFC72C]">
-                &ldquo;आँखों के सामने निकलता, भरोसे से बिकता है&rdquo;
+                &ldquo;{settings.hindiTagline}&rdquo;
               </p>
 
               <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
                 <a
-                  href={WA}
+                  href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC72C] px-6 py-3 text-xs font-extrabold uppercase tracking-widest text-[#5A0A10] transition hover:bg-white"
@@ -100,7 +108,7 @@ export const Footer: React.FC = () => {
                   <FaWhatsapp className="text-base" /> Order on WhatsApp
                 </a>
                 <a
-                  href={`tel:${PHONE}`}
+                  href={telLink}
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-widest transition hover:border-white hover:bg-white hover:text-[#5A0A10]"
                 >
                   <FiPhone /> Call
@@ -156,32 +164,32 @@ export const Footer: React.FC = () => {
                   <li className="flex items-start gap-3">
                     <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                     <span className="font-semibold leading-snug">
-                      A1/10, Main Road Krishna Nagar, Near Chhachi Building, Delhi – 110051
+                      {settings.address}
                     </span>
                   </li>
                   <li className="flex items-center gap-3">
                     <FiClock className="h-4 w-4 shrink-0 text-[#C8102E]" />
-                    <span className="font-semibold">Open daily, 9:00 AM – 11:00 PM</span>
+                    <span className="font-semibold">{settings.hours}</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <FiPhone className="h-4 w-4 shrink-0 text-[#C8102E]" />
-                    <a href={`tel:${PHONE}`} className="font-bold hover:underline">
-                      +91 {PHONE}
+                    <a href={telLink} className="font-bold hover:underline">
+                      {settings.phone}
                     </a>
                   </li>
                   <li className="flex items-start gap-3">
                     <FiMail className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                     <a
-                      href="mailto:delhikolhuwale@gmail.com"
+                      href={`mailto:${settings.email}`}
                       className="font-semibold break-all hover:underline"
                     >
-                      delhikolhuwale@gmail.com
+                      {settings.email}
                     </a>
                   </li>
                 </ul>
 
                 <a
-                  href={MAPS}
+                  href={settings.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5A0A10] px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-[#C8102E]"

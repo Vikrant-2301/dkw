@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Delhi Kolhu Wale (DKW)",
   },
   description:
-    "आँखों के सामने निकलता, भरोसे से बिकता है — Delhi Kolhu Wale (DKW), Krishna Nagar, Delhi. 100% Pure Cold-Pressed Kacchi Ghani Mustard Oils, Vedic A2 Gir Cow Bilona Desi Ghee, Badam Rogan & Seed Oils. Free same-day delivery in Delhi NCR.",
+    "आँखों के सामने निकलता, भरोसे से बिकता है — Delhi Kolhu Wale (DKW), Krishna Nagar, Delhi. 100% Pure Cold-Pressed Kacchi Ghani Mustard Oils, Vedic A2 Gir Cow Bilona Desi Ghee, Badam Rogan & Seed Oils. Free home delivery in Delhi NCR.",
   keywords: [
     "Delhi Kolhu Wale",
     "DKW",
