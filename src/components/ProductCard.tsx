@@ -21,6 +21,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     setSelectedVolume((prev) => product.volumes.find((v) => v.size === prev.size) || product.volumes[0]);
   }, [product]);
 
+  const isOutOfStock = product.inStock === false || selectedVolume.inStock === false;
+
   const discountPercent =
     selectedVolume.originalPrice > 0
       ? Math.round(((selectedVolume.originalPrice - selectedVolume.price) / selectedVolume.originalPrice) * 100)
@@ -29,6 +31,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (isOutOfStock) return;
     addToCart(product, selectedVolume, 1);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1800);
@@ -42,17 +45,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         className="relative block aspect-square w-full border-b-4 border-[#FFC72C] bg-white"
         aria-label={`View ${product.name}`}
       >
-        {discountPercent > 0 && (
-          <span className="absolute left-2 top-2 z-10 rounded-full bg-[#C8102E] px-2 py-0.5 text-[10px] font-extrabold text-white sm:left-3 sm:top-3 sm:text-[11px]">
-            −{discountPercent}%
+        {isOutOfStock ? (
+          <span className="absolute left-2 top-2 z-10 rounded-full bg-stone-900 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white sm:left-3 sm:top-3 sm:text-[11px]">
+            Out of Stock
           </span>
+        ) : (
+          discountPercent > 0 && (
+            <span className="absolute left-2 top-2 z-10 rounded-full bg-[#C8102E] px-2 py-0.5 text-[10px] font-extrabold text-white sm:left-3 sm:top-3 sm:text-[11px]">
+              −{discountPercent}%
+            </span>
+          )
         )}
         <Image
           src={product.image}
           alt={product.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105 sm:p-6"
+          className={`object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105 sm:p-6 ${
+            isOutOfStock ? 'opacity-50 grayscale' : ''
+          }`}
         />
       </Link>
 
@@ -84,21 +95,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           aria-label="Choose size"
           title={selectedVolume.packaging}
         >
-          {product.volumes.map((vol) => (
-            <button
-              key={vol.size}
-              type="button"
-              onClick={() => setSelectedVolume(vol)}
-              aria-pressed={selectedVolume.size === vol.size}
-              className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-xs ${
-                selectedVolume.size === vol.size
-                  ? 'bg-[#FFC72C] text-[#5A0A10]'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20'
-              }`}
-            >
-              {vol.size}
-            </button>
-          ))}
+          {product.volumes.map((vol) => {
+            const volOut = product.inStock === false || vol.inStock === false;
+            return (
+              <button
+                key={vol.size}
+                type="button"
+                onClick={() => setSelectedVolume(vol)}
+                aria-pressed={selectedVolume.size === vol.size}
+                className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-xs ${
+                  selectedVolume.size === vol.size
+                    ? volOut
+                      ? 'bg-stone-500 text-white line-through'
+                      : 'bg-[#FFC72C] text-[#5A0A10]'
+                    : volOut
+                    ? 'bg-white/5 text-white/40 line-through hover:bg-white/10'
+                    : 'bg-white/10 text-white/80 hover:bg-white/20'
+                }`}
+              >
+                {vol.size}
+              </button>
+            );
+          })}
         </div>
 
         {/* Price + add */}
@@ -116,15 +134,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           <button
             onClick={handleAdd}
-            aria-label={`Add ${product.name} to basket`}
-            className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition sm:h-10 sm:w-auto sm:px-5 ${
-              justAdded
-                ? 'bg-green-600 text-white'
-                : 'bg-[#C8102E] text-white hover:bg-[#FFC72C] hover:text-[#5A0A10]'
+            disabled={isOutOfStock}
+            aria-label={isOutOfStock ? `${product.name} is out of stock` : `Add ${product.name} to basket`}
+            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition sm:h-10 sm:w-auto sm:px-5 ${
+              isOutOfStock
+                ? 'cursor-not-allowed bg-white/15 px-3 text-white/60'
+                : justAdded
+                ? 'cursor-pointer bg-green-600 px-3 text-white sm:w-auto'
+                : 'w-9 cursor-pointer bg-[#C8102E] text-white hover:bg-[#FFC72C] hover:text-[#5A0A10]'
             }`}
           >
-            {justAdded ? <FiCheck className="h-4 w-4" /> : <FiPlus className="h-4 w-4" />}
-            <span className="hidden sm:inline">{justAdded ? 'Added' : 'Add'}</span>
+            {isOutOfStock ? (
+              <span className="text-[10px] sm:text-xs">Sold out</span>
+            ) : (
+              <>
+                {justAdded ? <FiCheck className="h-4 w-4" /> : <FiPlus className="h-4 w-4" />}
+                <span className="hidden sm:inline">{justAdded ? 'Added' : 'Add'}</span>
+              </>
+            )}
           </button>
         </div>
       </div>

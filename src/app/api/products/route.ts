@@ -45,14 +45,20 @@ export async function GET() {
           inStock: v.inStock ?? true,
         })),
       }));
-      return NextResponse.json({ success: true, products: dbProducts });
+      return NextResponse.json(
+        { success: true, products: dbProducts },
+        { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+      );
     }
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
     console.warn('MongoDB unreachable or failed, serving in-memory products:', message);
   }
 
-  return NextResponse.json({ success: true, products: memoryProducts, fallback: true });
+  return NextResponse.json(
+    { success: true, products: memoryProducts, fallback: true },
+    { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -173,9 +179,19 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: 'Product id is required' }, { status: 400 });
     }
 
-    // Find current product in memory
+    // Find current product in MongoDB first, then memory, then static fallback
+    let dbExisting: Product | null = null;
+    try {
+      const productsCol = await getProductsCollection();
+      dbExisting = (await productsCol.findOne({ id })) as unknown as Product | null;
+    } catch {
+      // ignore and fall back to memory/static
+    }
+
     const existingIndex = memoryProducts.findIndex((p) => p.id === id);
-    const existing = existingIndex > -1 ? memoryProducts[existingIndex] : PRODUCTS.find((p) => p.id === id);
+    const existing =
+      dbExisting ||
+      (existingIndex > -1 ? memoryProducts[existingIndex] : PRODUCTS.find((p) => p.id === id));
 
     if (!existing) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
@@ -188,7 +204,12 @@ export async function PUT(req: NextRequest) {
 
     // Quick Action 1: Toggle whole product stock
     if (action === 'toggle_product_stock') {
-      updatedProduct.inStock = !updatedProduct.inStock;
+      const nextInStock = updatedProduct.inStock === false;
+      updatedProduct.inStock = nextInStock;
+      // If marking back in stock and all volumes were out of stock, restore all volumes
+      if (nextInStock && updatedProduct.volumes.length > 0 && updatedProduct.volumes.every((v) => v.inStock === false)) {
+        updatedProduct.volumes = updatedProduct.volumes.map((v) => ({ ...v, inStock: true }));
+      }
     }
     // Quick Action 2: Toggle specific volume stock
     else if (action === 'toggle_volume_stock' && volumeSize) {

@@ -89,14 +89,17 @@ export default function ProductDetailPage() {
   }
 
   const currentImage = allImages[activeImageIndex] || product.image;
+  const isOutOfStock = product.inStock === false || selectedVolume.inStock === false;
 
   const handleAddToCart = () => {
+    if (isOutOfStock) return;
     addToCart(product, selectedVolume, quantity);
     setAddedMessage(true);
     setTimeout(() => setAddedMessage(false), 2000);
   };
 
   const handleBuyNow = () => {
+    if (isOutOfStock) return;
     addToCart(product, selectedVolume, quantity);
     router.push('/checkout');
   };
@@ -151,13 +154,19 @@ export default function ProductDetailPage() {
                 alt={product.name}
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-contain p-6 sm:p-8"
+                className={`object-contain p-6 sm:p-8 ${isOutOfStock ? 'opacity-50 grayscale' : ''}`}
                 priority
               />
-              {discountPercent > 0 && (
-                <span className="absolute left-3 top-3 z-10 rounded-full bg-[#C8102E] px-3 py-1 text-xs font-extrabold text-white sm:left-4 sm:top-4">
-                  −{discountPercent}% OFF
+              {isOutOfStock ? (
+                <span className="absolute left-3 top-3 z-10 rounded-full bg-stone-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white sm:left-4 sm:top-4">
+                  Out of Stock
                 </span>
+              ) : (
+                discountPercent > 0 && (
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[#C8102E] px-3 py-1 text-xs font-extrabold text-white sm:left-4 sm:top-4">
+                    −{discountPercent}% OFF
+                  </span>
+                )
               )}
               <span className="absolute right-3 top-3 z-10 rounded-full bg-[#FFC72C] px-3 py-1 text-xs font-extrabold text-[#5A0A10] sm:right-4 sm:top-4">
                 {product.category === 'ghee' ? 'शुद्ध बिलोना घी' : 'कच्ची घानी'}
@@ -258,6 +267,7 @@ export default function ProductDetailPage() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {product.volumes.map((vol) => {
                   const isSelected = selectedVolume.size === vol.size;
+                  const volOut = product.inStock === false || vol.inStock === false;
                   return (
                     <button
                       key={vol.size}
@@ -266,21 +276,29 @@ export default function ProductDetailPage() {
                       aria-pressed={isSelected}
                       className={`flex min-h-[88px] cursor-pointer flex-col justify-between rounded-2xl border-2 p-3 text-left transition ${
                         isSelected
-                          ? 'border-[#C8102E] bg-white shadow-[4px_4px_0_#FFC72C]'
+                          ? volOut
+                            ? 'border-stone-500 bg-stone-100'
+                            : 'border-[#C8102E] bg-white shadow-[4px_4px_0_#FFC72C]'
+                          : volOut
+                          ? 'border-stone-200 bg-stone-50 opacity-60 hover:opacity-80'
                           : 'border-stone-200 bg-white hover:border-[#C8102E]/50'
                       }`}
                     >
                       <span className="flex w-full items-center justify-between">
-                        <span className="text-xs font-extrabold text-[#5A0A10]">{vol.size}</span>
+                        <span className={`text-xs font-extrabold ${volOut ? 'text-stone-500 line-through' : 'text-[#5A0A10]'}`}>
+                          {vol.size}
+                        </span>
                         {isSelected && (
-                          <span className="grid h-4 w-4 place-items-center rounded-full bg-[#C8102E] text-white">
+                          <span className={`grid h-4 w-4 place-items-center rounded-full text-white ${volOut ? 'bg-stone-500' : 'bg-[#C8102E]'}`}>
                             <FiCheck className="h-3 w-3" />
                           </span>
                         )}
                       </span>
-                      <span className="my-1 font-serif text-lg font-black text-[#C8102E]">₹{vol.price}</span>
+                      <span className={`my-1 font-serif text-lg font-black ${volOut ? 'text-stone-500' : 'text-[#C8102E]'}`}>
+                        ₹{vol.price}
+                      </span>
                       <span className="block truncate text-[10px] leading-tight text-stone-500" title={vol.packaging}>
-                        {vol.packaging}
+                        {volOut ? 'Out of stock' : vol.packaging}
                       </span>
                     </button>
                   );
@@ -313,17 +331,33 @@ export default function ProductDetailPage() {
 
                 <button
                   onClick={handleAddToCart}
-                  className={`flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-[11px] font-extrabold uppercase tracking-widest text-white transition sm:px-6 sm:text-sm ${
-                    addedMessage ? 'bg-green-700' : 'bg-[#C8102E] hover:bg-[#5A0A10]'
+                  disabled={isOutOfStock}
+                  className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[11px] font-extrabold uppercase tracking-widest text-white transition sm:px-6 sm:text-sm ${
+                    isOutOfStock
+                      ? 'cursor-not-allowed bg-stone-400'
+                      : addedMessage
+                      ? 'cursor-pointer bg-green-700'
+                      : 'cursor-pointer bg-[#C8102E] hover:bg-[#5A0A10]'
                   }`}
                 >
-                  {addedMessage ? <FiCheck className="h-4 w-4" /> : <FiShoppingBag className="h-4 w-4" />}
-                  <span>{addedMessage ? 'Added' : 'Add to basket'}</span>
+                  {isOutOfStock ? (
+                    <span>Out of stock</span>
+                  ) : (
+                    <>
+                      {addedMessage ? <FiCheck className="h-4 w-4" /> : <FiShoppingBag className="h-4 w-4" />}
+                      <span>{addedMessage ? 'Added' : 'Add to basket'}</span>
+                    </>
+                  )}
                 </button>
 
                 <button
                   onClick={handleBuyNow}
-                  className="h-12 shrink-0 cursor-pointer rounded-full bg-[#FFC72C] px-4 text-[11px] font-extrabold uppercase tracking-widest text-[#5A0A10] transition hover:bg-[#5A0A10] hover:text-white sm:px-7 sm:text-sm"
+                  disabled={isOutOfStock}
+                  className={`h-12 shrink-0 rounded-full px-4 text-[11px] font-extrabold uppercase tracking-widest transition sm:px-7 sm:text-sm ${
+                    isOutOfStock
+                      ? 'cursor-not-allowed bg-stone-200 text-stone-400'
+                      : 'cursor-pointer bg-[#FFC72C] text-[#5A0A10] hover:bg-[#5A0A10] hover:text-white'
+                  }`}
                 >
                   Buy now
                 </button>

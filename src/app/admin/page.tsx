@@ -858,7 +858,7 @@ export default function AdminPage() {
   const fetchProducts = useCallback(async () => {
     setProductsLoading(true);
     try {
-      const res = await fetch('/api/products');
+      const res = await fetch('/api/products', { cache: 'no-store' });
       const data = await res.json();
       if (data.success && Array.isArray(data.products)) setProducts(data.products);
     } catch (err) {

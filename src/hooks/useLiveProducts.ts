@@ -40,8 +40,18 @@ export function useLiveProducts() {
 
     refresh().finally(() => setLoading(false));
 
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        refresh();
+      }
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', handleVisibility);
+
     return () => {
       listeners.delete(handleUpdate);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [refresh]);
 
