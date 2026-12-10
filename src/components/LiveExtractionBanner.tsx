@@ -90,7 +90,7 @@ export const LiveExtractionBanner: React.FC = () => {
             <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 group">
               <Image
                 src="/images/process_live.jpg"
-                alt="Cold-Pressed Kacchi Ghani live extraction in action"
+                alt="Cold-Pressed live extraction in action"
                 fill
                 sizes="(max-width: 1024px) 100vw, 500px"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -101,7 +101,7 @@ export const LiveExtractionBanner: React.FC = () => {
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live Unit Snapshot
                   </span>
                   <p className="text-white font-bold text-sm mt-2">
-                    Traditional Cold-Pressed Kacchi Ghani in Delhi
+                    Traditional Cold-Pressed Oils in Delhi
                   </p>
                   <p className="text-xs text-amber-200">Natural slow pressing without artificial heat</p>
                 </div>

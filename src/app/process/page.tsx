@@ -21,8 +21,8 @@ const OIL_STEPS = [
   {
     n: '02',
     t: 'Cold-press',
-    h: 'कच्ची घानी',
-    d: 'The seed is pressed slowly on our kacchi ghani, with no artificial heat, no hexane and no acid bleaching.',
+    h: 'कोल्ड-प्रेस्ड',
+    d: 'The seed is pressed slowly at low temperature, with no artificial heat, no hexane and no acid bleaching.',
   },
   {
     n: '03',
@@ -122,7 +122,7 @@ export default function ProcessPage() {
           <div className="lg:col-span-6">
             <Eyebrow>Cold-pressed oil</Eyebrow>
             <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-black leading-[1.05] text-[#5A0A10]">
-              Traditional <span className="italic text-[#C8102E]">कच्ची घानी.</span>
+              Traditional <span className="italic text-[#C8102E]">कोल्ड-प्रेस्ड.</span>
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-600">
               We use only <strong className="text-stone-900">100% Sortex-cleaned native Rajasthan mustard</strong>{' '}

@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
             { size: '1 Liter', price: Math.round(Number(price) * 1.8), originalPrice: Math.round(Number(originalPrice) * 1.8), packaging: 'Glass Bottle', inStock: true }
           ],
       benefits: ['Heart-Healthy Nutrition', 'Natural Vitamins Preserved'],
-      processHighlight: 'पारंपरिक कच्ची घानी (Cold-Pressed)',
+      processHighlight: 'पारंपरिक कोल्ड-प्रेस्ड (Cold-Pressed)',
     };
 
     memoryProducts.unshift(newProduct);

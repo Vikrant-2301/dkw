@@ -453,10 +453,10 @@ function ProductForm({
       {tab === 'basic' && (
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Product name (English)">
-            <input required className={INPUT} value={value.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Kacchi Ghani Mustard Oil" />
+            <input required className={INPUT} value={value.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Cold-Pressed Mustard Oil" />
           </Field>
           <Field label="Product name (Hindi)">
-            <input className={INPUT} value={value.hindiName || ''} onChange={(e) => set({ hindiName: e.target.value })} placeholder="e.g. कच्ची घानी सरसों तेल" />
+            <input className={INPUT} value={value.hindiName || ''} onChange={(e) => set({ hindiName: e.target.value })} placeholder="e.g. कोल्ड-प्रेस्ड सरसों तेल" />
           </Field>
           <Field label="Category">
             <select className={INPUT} value={value.category} onChange={(e) => set({ category: e.target.value })}>
@@ -875,7 +875,7 @@ export default function AdminPage() {
   const fetchCoupons = useCallback(async () => {
     setCouponsLoading(true);
     try {
-      const res = await fetch('/api/coupons');
+      const res = await fetch('/api/coupons', { cache: 'no-store' });
       const data = await res.json();
       if (data.success && Array.isArray(data.coupons)) setCoupons(data.coupons);
     } catch (err) {
@@ -1270,7 +1270,7 @@ export default function AdminPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex select-none items-center justify-center whitespace-nowrap font-black leading-none text-white/[0.04] text-[22vw] sm:text-[15vw]"
         >
-          कच्ची घानी
+          शुद्ध तेल
         </div>
 
         <div className="relative z-10 w-full max-w-md overflow-hidden rounded-[2rem] border-b-[6px] border-[#FFC72C] bg-white shadow-2xl">
@@ -1420,7 +1420,7 @@ export default function AdminPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex select-none items-center justify-center whitespace-nowrap font-black leading-none text-white/[0.04] text-[22vw] sm:text-[12vw]"
         >
-          कच्ची घानी
+          शुद्ध तेल
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 lg:px-8">
           <Eyebrow dark>Control centre</Eyebrow>

@@ -60,7 +60,7 @@ export const ProcessComparison: React.FC = () => {
           DKW Cold-Pressed Oils vs Commercial Refined Oil
         </h2>
         <p className="text-stone-600 mt-2 text-xs sm:text-base leading-relaxed">
-          Refined oils look transparent because they are chemically bleached with acid and solvents. Discover why switching to authentic Cold-Pressed Kacchi Ghani is the single greatest health upgrade for your household.
+          Refined oils look transparent because they are chemically bleached with acid and solvents. Discover why switching to authentic Cold-Pressed oil is the single greatest health upgrade for your household.
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export const ProcessComparison: React.FC = () => {
                 <th className="py-5 px-6 bg-gradient-to-r from-amber-50 to-amber-100 font-black text-red-800 text-sm sm:text-base uppercase tracking-wider w-3/8 border-x-2 border-amber-400">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-green-600" />
-                    <span>DKW Cold-Pressed (Kacchi Ghani)</span>
+                    <span>DKW Cold-Pressed Oil</span>
                   </div>
                 </th>
                 <th className="py-5 px-6 bg-stone-100 font-bold text-stone-500 text-xs sm:text-sm uppercase tracking-wider w-3/8">

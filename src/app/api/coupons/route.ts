@@ -8,13 +8,16 @@ export async function GET() {
     const couponsCol = await getCouponsCollection();
     const coupons = await couponsCol.find({}).sort({ createdAt: -1 }).toArray();
 
-    return NextResponse.json({
-      success: true,
-      coupons: coupons.map((c) => ({
-        ...c,
-        _id: c._id.toString(),
-      })),
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        coupons: coupons.map((c) => ({
+          ...c,
+          _id: c._id.toString(),
+        })),
+      },
+      { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+    );
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : String(error);
     return NextResponse.json({ error: msg }, { status: 500 });

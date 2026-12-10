@@ -68,7 +68,7 @@ function ShopContent() {
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black text-white/[0.04] whitespace-nowrap leading-none text-[22vw] sm:text-[15vw]"
         >
-          कच्ची घानी
+          शुद्ध तेल
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20 sm:pb-24 text-center">

@@ -44,8 +44,8 @@ const PURITY_PILLARS = [
   {
     icon: FiDroplet,
     tag: 'COLD EXTRACTION',
-    title: 'Slow-Speed Kacchi Ghani',
-    hindi: 'धीमी गति कच्ची घानी पिराई',
+    title: 'Slow-Speed Cold-Pressed',
+    hindi: 'धीमी गति कोल्ड-प्रेस्ड पिराई',
     desc: 'Crushed gently at low RPM without exceeding 38°C. Retains natural pungent aroma (तीखा झाल), essential fatty acids, and heart-healthy antioxidants.',
   },
   {
@@ -74,7 +74,7 @@ const STEPS = [
   {
     n: '02',
     t: 'Cold-Press',
-    h: 'कच्ची घानी',
+    h: 'कोल्ड-प्रेस्ड',
     d: 'Pressed on our cold-press machine in the shop, in full view of every customer.',
   },
   {
@@ -152,7 +152,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black text-white/[0.04] whitespace-nowrap leading-none text-[22vw] sm:text-[15vw]"
         >
-          कच्ची घानी
+          शुद्ध तेल
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 lg:pt-12 pb-20 sm:pb-24 text-center">
@@ -189,7 +189,7 @@ export default function HomePage() {
           </p>
 
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-white/80">
-            Kacchi ghani mustard oil from 100% Sortex-cleaned Rajasthan mustard, plus Desi A2 Cow and
+            Cold-pressed mustard oil from 100% Sortex-cleaned Rajasthan mustard, plus Desi A2 Cow and
             Murrah Buffalo Bilona Ghee, hand-churned and set in earthen clay pots.
           </p>
 

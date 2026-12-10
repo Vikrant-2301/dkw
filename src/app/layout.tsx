@@ -19,11 +19,10 @@ export const metadata: Metadata = {
     template: "%s | Delhi Kolhu Wale (DKW)",
   },
   description:
-    "आँखों के सामने निकलता, भरोसे से बिकता है — Delhi Kolhu Wale (DKW), Krishna Nagar, Delhi. 100% Pure Cold-Pressed Kacchi Ghani Mustard Oils, Vedic A2 Gir Cow Bilona Desi Ghee, Badam Rogan & Seed Oils. Free home delivery in Delhi NCR.",
+    "आँखों के सामने निकलता, भरोसे से बिकता है — Delhi Kolhu Wale (DKW), Krishna Nagar, Delhi. 100% Pure Cold-Pressed Mustard Oils, Vedic A2 Gir Cow Bilona Desi Ghee, Badam Rogan & Seed Oils. Free home delivery in Delhi NCR.",
   keywords: [
     "Delhi Kolhu Wale",
     "DKW",
-    "Kacchi Ghani",
     "Cold Pressed Mustard Oil",
     "Yellow Mustard Oil",
     "Black Mustard Oil",
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DKW - Delhi Kolhu Wale | 100% Pure Cold-Pressed Oils & Desi Ghee",
     description:
-      "Extracted live before your eyes in Krishna Nagar, Delhi. 100% Pure Kacchi Ghani Oils and Vedic Bilona Desi Ghee.",
+      "Extracted live before your eyes in Krishna Nagar, Delhi. 100% Pure Cold-Pressed Oils and Vedic Bilona Desi Ghee.",
     url: siteUrl,
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
@@ -74,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DKW - Delhi Kolhu Wale | Pure Cold-Pressed Oils & Bilona Ghee",
     description:
-      "आँखों के सामने निकलता, भरोसे से बिकता है — 100% Pure Kacchi Ghani Oils & A2 Bilona Ghee in Delhi NCR.",
+      "आँखों के सामने निकलता, भरोसे से बिकता है — 100% Pure Cold-Pressed Oils & A2 Bilona Ghee in Delhi NCR.",
     images: ["/images/hero.jpg"],
   },
 };

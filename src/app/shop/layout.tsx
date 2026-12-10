@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Shop Pure Cold-Pressed Oils & Vedic Bilona Ghee',
   description:
-    'Browse 100% pure Kacchi Ghani mustard oil, yellow & white mustard oil, sesame oil, coconut oil, badam rogan, and A2 Gir Cow Bilona ghee. Free home delivery in Delhi NCR.',
+    'Browse 100% pure cold-pressed mustard oil, yellow & white mustard oil, sesame oil, coconut oil, badam rogan, and A2 Gir Cow Bilona ghee. Free home delivery in Delhi NCR.',
   alternates: { canonical: '/shop' },
 };
 

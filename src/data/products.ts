@@ -3,14 +3,14 @@ import { Product } from '@/types';
 export const PRODUCTS: Product[] = [
   {
     id: 'sarson-kacchi-ghani',
-    name: 'Mustard Kacchi Ghani Oil',
-    hindiName: 'सरसों कच्ची घानी (शुद्ध तेल)',
+    name: 'Pure Black Mustard Oil',
+    hindiName: 'काली सरसों कोल्ड-प्रेस्ड (शुद्ध तेल)',
     slug: 'sarson-kacchi-ghani',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned Rajasthan Mustard (राजस्थान की सॉर्टेक्स सरसों)',
     shortDesc: 'Extracted from 100% Sortex cleaned Rajasthan mustard seeds. Authentic strong pungency and rich traditional aroma.',
-    description: 'Freshly extracted in front of your eyes from select Sortex-cleaned native mustard seeds of Rajasthan. Free from any chemical solvents, palm oil, or adulteration. पारंपरिक कच्ची घानी (Traditional Cold-Pressed) विधि से तैयार. Ideal for daily Indian curries, tadka, and traditional pickles (अचार).',
+    description: 'Freshly extracted in front of your eyes from select Sortex-cleaned native mustard seeds of Rajasthan. Free from any chemical solvents, palm oil, or adulteration. पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed) विधि से तैयार. Ideal for daily Indian curries, tadka, and traditional pickles (अचार).',
     price: 180,
     originalPrice: 220,
     rating: 4.9,
@@ -30,7 +30,7 @@ export const PRODUCTS: Product[] = [
     ],
     benefits: [
       'Sourced from 100% Sortex cleaned Rajasthan mustard seeds (राजस्थान की सॉर्टेक्स सरसों)',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Rich authentic aroma and sharp pungent kick for cooking and pickles',
       'Zero chemicals, zero mineral oil, zero synthetic essence'
     ],
@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'सफेद सरसों (शुद्ध तेल)',
     slug: 'safed-sarson-oil',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned White Mustard (सफेद सॉर्टेक्स सरसों)',
     shortDesc: 'Mild, sweet and easily digestible white mustard oil. Low pungency and gentle for everyday family meals.',
     description: 'Pressed from select Sortex-cleaned white mustard seeds. Known for its delicate aroma, mild sweetness, and light texture. Perfect for families and children who prefer the health benefits of mustard oil without strong eye-watering pungency.',
@@ -66,7 +66,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Mild, light, and easy to digest - gentle on stomach',
       'Freshly pressed from Sortex cleaned Rajasthan white mustard',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Natural antioxidants without harsh pungency'
     ],
     processHighlight: 'Slow-pressed from pure white mustard seeds with zero chemicals.'
@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'पीली सरसों (शुद्ध तेल)',
     slug: 'peeli-sarson-oil',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     sourcingNote: '100% Sortex Cleaned Yellow Mustard (पीली सॉर्टेक्स सरसों)',
     shortDesc: 'Golden yellow mustard oil with a naturally sweet, appetizing aroma. Ideal for every daily Indian dish.',
     description: 'Extracted from premium Sortex-cleaned Rajasthani yellow mustard seeds. Unlike black mustard, yellow mustard has a warm golden clarity, sweeter fragrance, and smooth mild pungency that enhances the flavor of vegetables and dals without bitterness.',
@@ -101,7 +101,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       '100% Sortex cleaned native Rajasthani yellow mustard',
       'Mild golden aroma that brings natural sweetness to dishes',
-      'Available in both Lakdi Ka Kolhu and Kacchi Ghani',
+      'Available in Traditional Cold-Pressed',
       'Cardio-friendly natural fats and essential nutrients'
     ],
     processHighlight: 'Freshly pressed in front of customers daily.'
@@ -112,7 +112,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'नारियल का शुद्ध तेल',
     slug: 'nariyal-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Extracted from 100% dried whole copra (सूखा गोला). Pure edible grade for cooking, hair nourishment, and skin.',
     description: 'Crafted from pure sun-dried coconut copra. 100% edible and raw, with no artificial mineral oils or synthetic fragrance added. Excellent for South Indian dishes, baby massage, and deep hair conditioning.',
     price: 240,
@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'सफेद तिल (शुद्ध तेल)',
     slug: 'safed-til-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Rich in natural calcium and antioxidants. Excellent for bone strength, pooja rituals, and healthy cooking.',
     description: 'Extracted from clean white sesame seeds. In Ayurveda, sesame oil is considered one of the finest oils for body rejuvenation and bone strength. Clean, nutritious, and lightly nutty in flavor.',
     price: 260,
@@ -167,7 +167,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Natural source of calcium and zinc for bone health',
       'Traditional Ayurvedic oil for therapeutic body massage',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Great for Asian stir-fries, tempering, and ritual pooja'
     ],
     processHighlight: 'Slow cold-pressed from pure white sesame seeds.'
@@ -178,7 +178,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'काले तिल (शुद्ध तेल)',
     slug: 'kale-til-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Potent Ayurvedic oil from black sesame seeds. Highly beneficial for joint pain massage and hair care.',
     description: 'Black sesame oil is treasured in Ayurveda for pacifying Vata dosha. Its warm potency penetrates deep into muscles and joints, easing winter stiffness and revitalizing dry scalp and hair follicles.',
     price: 280,
@@ -197,7 +197,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Top-choice Ayurvedic oil for joint and back massage',
       'Helps strengthen hair roots and delay premature greying',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       '100% pure desi black sesame seeds'
     ],
     processHighlight: 'Cold extracted slowly from native black sesame seeds.'
@@ -208,7 +208,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'मूंगफली का शुद्ध तेल',
     slug: 'mungfali-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Sweet nutty oil from native groundnuts. High smoke point - ideal for puris, pakoras, and non-sticky cooking.',
     description: 'Cold-pressed from premium Indian groundnuts (peanuts). Has a high heat tolerance that prevents food from burning or soaking excess oil. Keeps puris crispy and curries light, without post-meal heaviness.',
     price: 210,
@@ -228,7 +228,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'High smoke point ideal for frying and daily sabzis',
       'Loaded with heart-friendly monounsaturated fats',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Zero chemical bleaching and non-sticky'
     ],
     processHighlight: 'Freshly extracted from clean whole groundnut kernels.'
@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'बादाम का शुद्ध तेल',
     slug: 'badam-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: '100% pure sweet almond oil. Excellent for memory, glowing skin, infant massage, and bedtime milk.',
     description: 'Extracted slowly from edible sweet almond kernels before your eyes. Far superior to commercial mineral-infused hair oils. Safe for internal consumption with warm milk, as well as nourishing facial skin and baby massage.',
     price: 450,
@@ -270,7 +270,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'अलसी का शुद्ध तेल',
     slug: 'alsi-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Plant-based powerhouse of Omega-3 fatty acids. Promotes cardiovascular wellness and joint comfort.',
     description: 'Cold-pressed from clean flaxseeds. Flaxseed oil is the richest vegetarian source of Alpha-Linolenic Acid (ALA Omega-3). One spoonful a day helps balance cholesterol and relieve joint stiffness.',
     price: 230,
@@ -288,7 +288,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Richest vegetarian source of natural Omega-3',
       'Supports cardiovascular wellness and healthy BP',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Raw, unrefined, and single-origin seeds'
     ],
     processHighlight: 'Cold-pressed from golden flaxseeds without heat.'
@@ -299,7 +299,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'कलौंजी का शुद्ध तेल',
     slug: 'kalonji-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: '100% pure Nigella Sativa black seed oil. Renowned Ayurvedic tonic for immunity, hair, and metabolism.',
     description: 'Pressed directly from pure black cumin (Kalonji) seeds. Revered across traditional medicine systems for boosting overall immune health, balancing sugar levels, and revitalizing thinning hair.',
     price: 350,
@@ -318,7 +318,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Boosts natural immunity and metabolic health',
       'Effective remedy for controlling severe hair fall',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       '100% pure black cumin seed extract'
     ],
     processHighlight: 'Unrefined, pure Kalonji oil with rich active compounds.'
@@ -329,7 +329,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'अखरोट का शुद्ध तेल',
     slug: 'akhrot-tel',
     category: 'oil',
-    availableTypes: 'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+    availableTypes: 'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
     shortDesc: 'Rich in Vitamin E and antioxidants. Nourishes nerve health, brain function, and skin radiance.',
     description: 'Cold-pressed from premium edible walnut kernels. Known for high polyunsaturated fatty acids and Vitamin E that soothe dry skin, fade dark circles, and calm the nervous system.',
     price: 480,
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'Supports brain function and nervous system vitality',
       'Helps reduce dark circles and fine lines',
-      'पारंपरिक कच्ची घानी (Traditional Cold-Pressed)',
+      'पारंपरिक कोल्ड-प्रेस्ड (Traditional Cold-Pressed)',
       'Made from whole edible walnut kernels'
     ],
     processHighlight: 'Pure walnut extract without artificial fragrance.'
@@ -359,7 +359,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'नीम का शुद्ध तेल',
     slug: 'neem-tel',
     category: 'oil',
-    availableTypes: 'Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'Cold-Pressed (कोल्ड-प्रेस्ड)',
     shortDesc: 'Potent natural neem oil from Indian neem seeds. Effective for skin infections, dandruff, and organic plant care.',
     description: 'Extracted from wild-harvested Indian neem seeds (निबौली). High in azadirachtin, providing powerful antifungal and antibacterial benefits for itchy scalp, dandruff, acne spots, and natural gardening pest repellent.',
     price: 160,
@@ -389,7 +389,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'अरण्डी का शुद्ध तेल',
     slug: 'arandi-tel',
     category: 'oil',
-    availableTypes: 'Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'Cold-Pressed (कोल्ड-प्रेस्ड)',
     shortDesc: 'Thick, unrefined castor oil. Natural aid for digestion, joint packs, thick eyebrows, and dense hair.',
     description: 'Cold-pressed from castor seeds. High in ricinoleic acid, this thick nourishing oil has been trusted for generations for gut cleansing, knee joint relief packs, and promoting thicker eyelashes, eyebrows, and beard growth.',
     price: 180,
@@ -420,7 +420,7 @@ export const PRODUCTS: Product[] = [
     hindiName: 'प्याज के बीज का शुद्ध तेल',
     slug: 'pyaj-beej-tel',
     category: 'oil',
-    availableTypes: 'Cold-Pressed (कच्ची घानी)',
+    availableTypes: 'Cold-Pressed (कोल्ड-प्रेस्ड)',
     shortDesc: 'Rich in natural sulfur. Stimulates hair roots, arrests hair fall, and encourages healthy scalp regrowth.',
     description: 'Extracted directly from pure onion seeds. Packed with natural plant sulfur and potassium that strengthens brittle hair follicles, minimizes breakage, and helps clear dandruff.',
     price: 290,
@@ -542,7 +542,7 @@ export const PRODUCTS: Product[] = [
 
 export const CATEGORIES = [
   { id: 'all', name: 'All Products (सभी उत्पाद)', hindi: 'सभी 17 शुद्ध तेल व घी' },
-  { id: 'oil', name: 'Pure Oils (शुद्ध तेल)', hindi: 'पारंपरिक कच्ची घानी शुद्ध तेल' },
+  { id: 'oil', name: 'Pure Oils (शुद्ध तेल)', hindi: 'पारंपरिक कोल्ड-प्रेस्ड शुद्ध तेल' },
   { id: 'ghee', name: 'Bilona Ghee (देसी बिलोना घी)', hindi: 'Cow & Buffalo Clay-Pot Bilona Ghee' }
 ];
 
@@ -567,16 +567,16 @@ export const TESTIMONIALS = [
     name: 'Anil Yadav (अनिल यादव)',
     location: 'Preet Vihar, Delhi (प्रीत विहार)',
     rating: 5,
-    english: 'Because they use 100% Sortex clean mustard from Rajasthan, the oil comes out exceptionally clean without bitter residue. Real kacchi ghani punch. The Badam Rogan is also exceptional for children.',
-    hindi: 'राजस्थान की सॉर्टेक्स साफ सरसों की वजह से तेल बिल्कुल साफ और खरा निकलता है। आंखों में बिना कड़वाहट के असली कच्ची घानी का झाँझ है। बादाम का तेल भी बच्चों के लिए बहुत बढ़िया है।',
-    product: 'Sarson Kacchi Ghani & Badam Rogan'
+    english: 'Because they use 100% Sortex clean mustard from Rajasthan, the oil comes out exceptionally clean without bitter residue. Real cold-pressed punch. The Badam Rogan is also exceptional for children.',
+    hindi: 'राजस्थान की सॉर्टेक्स साफ सरसों की वजह से तेल बिल्कुल साफ और खरा निकलता है। आंखों में बिना कड़वाहट के असली कोल्ड-प्रेस्ड का झाँझ है। बादाम का तेल भी बच्चों के लिए बहुत बढ़िया है।',
+    product: 'Sarson Cold-Pressed Mustard & Badam Rogan'
   }
 ];
 
 export const FAQS = [
   {
     q: 'What does "आँखों के सामने निकलता भरोसे से बिकता है" mean?',
-    a: 'It means 100% visible honesty. You can walk into our Krishna Nagar store (A1/10, Main Road, Near Chhachi Building) anytime between 9:00 AM and 11:00 PM, choose your raw seeds, watch the oil freshly pressed in cold-press kacchi ghani, and take it home bottled fresh.'
+    a: 'It means 100% visible honesty. You can walk into our Krishna Nagar store (A1/10, Main Road, Near Chhachi Building) anytime between 9:00 AM and 11:00 PM, choose your raw seeds, watch the oil freshly pressed in cold-press cold-pressed, and take it home bottled fresh.'
   },
   {
     q: 'Where do you source your mustard seeds from? (सरसों कहाँ की है?)',
@@ -584,7 +584,7 @@ export const FAQS = [
   },
   {
     q: 'What extraction methods do you offer for oils?',
-    a: 'All our oils are extracted using the authentic Traditional Cold-Pressed (कच्ची घानी) method at low temperature without artificial heat, hexane, or chemical solvents.'
+    a: 'All our oils are extracted using the authentic Traditional Cold-Pressed (कोल्ड-प्रेस्ड) method at low temperature without artificial heat, hexane, or chemical solvents.'
   },
   {
     q: 'How is your Bilona Ghee prepared? (बिलोना घी कैसे बनता है?)',

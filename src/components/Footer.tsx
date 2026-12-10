@@ -29,7 +29,7 @@ const TRUST = [
 ];
 
 const OIL_LINKS = [
-  { href: '/product/sarson-kacchi-ghani', label: 'Mustard Kacchi Ghani Oil (कच्ची घानी)' },
+  { href: '/product/sarson-kacchi-ghani', label: 'Pure Black Mustard Oil (काली सरसों तेल)' },
   { href: '/product/peeli-sarson-oil', label: 'Peeli Sarson Oil (Yellow Mustard)' },
   { href: '/product/safed-sarson-oil', label: 'Safed Sarson Oil (White Mustard)' },
   { href: '/product/mungfali-tel', label: 'Pure Groundnut Oil (मूंगफली तेल)' },
@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-5 sm:col-span-2 lg:col-span-4">
               <DKWLogo size="md" theme="light" />
               <p className="max-w-sm text-sm leading-relaxed text-white/70">
-                Authentic cold-pressed Kacchi Ghani oils made live in Delhi, with hand-churned Cow and
+                Authentic cold-pressed oils made live in Delhi, with hand-churned Cow and
                 Buffalo Vedic Bilona Ghee.
               </p>
               <p className="font-serif text-lg font-bold italic leading-snug text-[#FFC72C]">

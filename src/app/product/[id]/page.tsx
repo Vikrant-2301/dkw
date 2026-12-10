@@ -115,7 +115,7 @@ export default function ProductDetailPage() {
     { icon: FiShield, t: '100% शुद्धता की गारंटी' },
     {
       icon: FiAward,
-      t: product.category === 'ghee' ? 'मिट्टी की हांड़ी का बिलोना घी' : 'कच्ची घानी कोल्ड-प्रेस्ड तेल',
+      t: product.category === 'ghee' ? 'मिट्टी की हांड़ी का बिलोना घी' : 'कोल्ड-प्रेस्ड शुद्ध तेल',
     },
     { icon: FiMapPin, t: 'कृष्णा नगर, दिल्ली स्टोर' },
   ];
@@ -169,7 +169,7 @@ export default function ProductDetailPage() {
                 )
               )}
               <span className="absolute right-3 top-3 z-10 rounded-full bg-[#FFC72C] px-3 py-1 text-xs font-extrabold text-[#5A0A10] sm:right-4 sm:top-4">
-                {product.category === 'ghee' ? 'शुद्ध बिलोना घी' : 'कच्ची घानी'}
+                {product.category === 'ghee' ? 'शुद्ध बिलोना घी' : 'कोल्ड-प्रेस्ड'}
               </span>
             </div>
 

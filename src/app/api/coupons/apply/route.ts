@@ -16,38 +16,21 @@ export async function POST(req: NextRequest) {
 
     const numericSubtotal = Number(subtotal) || 0;
 
-    // Check database coupons
+    // Check database coupons only
     let coupon: any = null;
     try {
       const couponsCol = await getCouponsCollection();
       coupon = await couponsCol.findOne({ code: cleanCode });
     } catch (err) {
-      console.warn('MongoDB coupons lookup failed, falling back to defaults:', err);
-    }
-
-    // Default built-in coupons for DKW
-    if (!coupon) {
-      if (cleanCode === 'DKW10' || cleanCode === 'PURE10') {
-        coupon = {
-          code: cleanCode,
-          discountType: 'percentage',
-          discountValue: 10,
-          minOrderValue: 0,
-          isActive: true,
-        };
-      } else if (cleanCode === 'DELHIKOLHU') {
-        coupon = {
-          code: cleanCode,
-          discountType: 'percentage',
-          discountValue: 15,
-          minOrderValue: 500,
-          isActive: true,
-        };
-      }
+      console.error('MongoDB coupons lookup failed:', err);
+      return NextResponse.json(
+        { success: false, message: 'Unable to verify coupon right now. Please try again.' },
+        { status: 503 }
+      );
     }
 
     if (!coupon) {
-      return NextResponse.json({ success: false, message: 'Invalid or unrecognized coupon code. Try DKW10' }, { status: 404 });
+      return NextResponse.json({ success: false, message: 'Invalid or unrecognized coupon code.' }, { status: 404 });
     }
 
     if (!coupon.isActive) {

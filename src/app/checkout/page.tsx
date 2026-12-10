@@ -611,7 +611,7 @@ export default function CheckoutPage() {
                     <div className="flex gap-2">
                       <input
                         type="text"
-                        placeholder="Try DKW10 or PURE10"
+                        placeholder="Enter coupon code"
                         aria-label="Coupon code"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase())}

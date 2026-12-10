@@ -14,7 +14,7 @@ export interface Product {
   hindiName: string;
   slug: string;
   category: ProductCategory;
-  availableTypes?: string; // e.g. 'कच्ची घानी (Cold Pressed)' or 'गाय का बिलोना' / 'भैंस का बिलोना'
+  availableTypes?: string; // e.g. 'कोल्ड-प्रेस्ड (Cold Pressed)' or 'गाय का बिलोना' / 'भैंस का बिलोना'
   sourcingNote?: string; // e.g. 'राजस्थान की 100% सॉर्टेक्स साफ सरसों'
   shortDesc: string;
   description: string;
