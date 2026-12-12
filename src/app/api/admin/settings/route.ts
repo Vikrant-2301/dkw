@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSettingsCollection } from '@/lib/mongodb';
 import { SITE_CONFIG } from '@/config/site';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,10 @@ export async function GET() {
       ? {
           ...DEFAULT_SETTINGS,
           ...doc.settings,
+          email:
+            !doc.settings.email || doc.settings.email === 'care@delhikolhuwale.com'
+              ? DEFAULT_SETTINGS.email
+              : doc.settings.email,
           siteImages: {
             ...DEFAULT_SETTINGS.siteImages,
             ...(doc.settings.siteImages || {}),
@@ -57,6 +62,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const body = await req.json();
     const { settings } = body;

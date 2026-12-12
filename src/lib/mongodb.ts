@@ -1,8 +1,9 @@
 import { MongoClient, Db, Collection } from 'mongodb';
 
-const uri =
-  process.env.MONGODB_URI ||
-  'mongodb+srv://kingsaksham90_db_user:Saksham123@lpure.2leoslo.mongodb.net/dkw?appName=Lpure';
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  throw new Error('MONGODB_URI environment variable is not defined');
+}
 const dbName = process.env.MONGODB_DB || 'dkw';
 
 let client: MongoClient;

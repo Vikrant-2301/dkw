@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,8 @@ interface MediaFileItem {
   updatedAt: string;
 }
 
-const ALLOWED_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif'];
+const ALLOWED_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
 async function scanDirectory(
   dirPath: string,
@@ -45,7 +47,10 @@ async function scanDirectory(
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const publicDir = path.join(process.cwd(), 'public');
     const productsDir = path.join(publicDir, 'products');
@@ -85,6 +90,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
@@ -92,6 +100,14 @@ export async function POST(req: NextRequest) {
 
     if (!file) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      return NextResponse.json({ error: 'File size exceeds 5 MB limit' }, { status: 400 });
+    }
+
+    if (file.type && (!file.type.startsWith('image/') || file.type === 'image/svg+xml')) {
+      return NextResponse.json({ error: 'Only raster image files (JPG, PNG, WEBP, GIF) are allowed' }, { status: 400 });
     }
 
     const ext = path.extname(file.name).toLowerCase();

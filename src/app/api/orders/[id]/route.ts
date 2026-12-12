@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getOrdersCollection } from '@/lib/mongodb';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +8,9 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const { id } = await context.params;
     const body = await req.json();
@@ -50,8 +54,20 @@ export async function GET(
     return NextResponse.json({
       success: true,
       order: {
-        ...order,
-        _id: order._id.toString(),
+        orderId: order.orderId,
+        customerName: order.customerName,
+        city: order.city,
+        state: order.state,
+        pincode: order.pincode,
+        items: order.items,
+        subtotal: order.subtotal,
+        discount: order.discount,
+        shippingFee: order.shippingFee,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+        status: order.status,
+        dateFormatted: order.dateFormatted,
+        createdAt: order.createdAt,
       },
     });
   } catch (error: unknown) {

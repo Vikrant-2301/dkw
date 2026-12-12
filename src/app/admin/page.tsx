@@ -766,7 +766,7 @@ export default function AdminPage() {
     englishTagline: '100% Pure Cold-Pressed Oils & Vedic Bilona Ghee',
     phone: '+91 9599207645',
     whatsapp: '+91 9599207645',
-    email: 'care@delhikolhuwale.com',
+    email: 'delhikolhuwale@gmail.com',
     hours: 'Daily · 9:00 AM – 11:00 PM',
     address: 'A1/10, Near Chhachi Building, Main Road, Krishna Nagar, Delhi – 110051',
     mapUrl: 'https://maps.app.goo.gl/DvzUPscBrJFgtv1Y7',
@@ -788,7 +788,19 @@ export default function AdminPage() {
   const [settingsSaving, setSettingsSaving] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem('dkw_admin_auth') === 'true') setIsAuthenticated(true);
+    fetch('/api/admin/auth', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.authenticated) {
+          setIsAuthenticated(true);
+        } else {
+          localStorage.removeItem('dkw_admin_auth');
+          setIsAuthenticated(false);
+        }
+      })
+      .catch(() => {
+        setIsAuthenticated(false);
+      });
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {

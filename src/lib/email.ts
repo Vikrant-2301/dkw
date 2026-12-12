@@ -28,15 +28,22 @@ export interface OrderEmailData {
 export async function getEmailConfig() {
   const host = process.env.SMTP_HOST || 'smtp.gmail.com';
   const port = parseInt(process.env.SMTP_PORT || '465', 10);
-  const user = process.env.SMTP_USER || 'delhikolhuwale@gmail.com';
-  const pass = (process.env.SMTP_PASS || 'snbnubmxykzmdqlz').replace(/\s+/g, '');
-  const from = process.env.SMTP_FROM || `"Delhi Kolhu Wale" <${user}>`;
+  const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465;
+  const user = process.env.SMTP_USER || '';
+  const pass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+  const from = process.env.SMTP_FROM || (user ? `"Delhi Kolhu Wale" <${user}>` : '');
   const adminEmail = process.env.ADMIN_EMAIL || user;
 
-  return { host, port, user, pass, from, adminEmail };
+  return { host, port, secure, user, pass, from, adminEmail };
 }
 
-export function createTransporter(config: { host: string; port: number; user: string; pass: string }) {
+export function createTransporter(config: {
+  host: string;
+  port: number;
+  secure?: boolean;
+  user: string;
+  pass: string;
+}) {
   if (!config.host || !config.user || !config.pass) {
     return null;
   }
@@ -44,15 +51,35 @@ export function createTransporter(config: { host: string; port: number; user: st
   return nodemailer.createTransport({
     host: config.host,
     port: config.port,
-    secure: config.port === 465,
+    secure: config.secure ?? config.port === 465,
     auth: {
       user: config.user,
       pass: config.pass,
     },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 }
 
-export async function sendOrderEmails(order: OrderEmailData): Promise<{ customerSent: boolean; adminSent: boolean; error?: string }> {
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export interface SendOrderEmailsResult {
+  customerSent: boolean;
+  adminSent: boolean;
+  customerError?: string;
+  adminError?: string;
+  error?: string;
+}
+
+export async function sendOrderEmails(order: OrderEmailData): Promise<SendOrderEmailsResult> {
   try {
     const config = await getEmailConfig();
     const transporter = createTransporter(config);
@@ -66,24 +93,38 @@ export async function sendOrderEmails(order: OrderEmailData): Promise<{ customer
       .map(
         (it) => `
         <tr style="border-bottom: 1px solid #F1E5D1;">
-          <td style="padding: 12px 8px; font-weight: bold; color: #321B12;">${it.name} <span style="font-weight: normal; color: #765C4A; font-size: 12px;">(${it.size})</span></td>
-          <td style="padding: 12px 8px; text-align: center; color: #5A171D; font-weight: bold;">x${it.quantity}</td>
-          <td style="padding: 12px 8px; text-align: right; color: #321B12;">₹${it.price}</td>
-          <td style="padding: 12px 8px; text-align: right; font-weight: bold; color: #5A171D;">₹${it.total}</td>
+          <td style="padding: 12px 8px; font-weight: bold; color: #321B12;">${escapeHtml(it.name)} <span style="font-weight: normal; color: #765C4A; font-size: 12px;">(${escapeHtml(it.size)})</span></td>
+          <td style="padding: 12px 8px; text-align: center; color: #5A171D; font-weight: bold;">x${Number(it.quantity)}</td>
+          <td style="padding: 12px 8px; text-align: right; color: #321B12;">₹${Number(it.price)}</td>
+          <td style="padding: 12px 8px; text-align: right; font-weight: bold; color: #5A171D;">₹${Number(it.total)}</td>
         </tr>
       `
       )
       .join('');
 
-    // 1. Customer Confirmation Email (if customer provided email)
+    const safeOrderId = escapeHtml(order.orderId);
+    const safeName = escapeHtml(order.customerName);
+    const safePhone = escapeHtml(order.phone);
+    const safeEmail = escapeHtml(order.email);
+    const safeAddress = escapeHtml(order.address);
+    const safeCity = escapeHtml(order.city);
+    const safeState = escapeHtml(order.state);
+    const safePincode = escapeHtml(order.pincode);
+    const safePayment = escapeHtml(order.paymentMethod);
+
     let customerSent = false;
-    if (order.email && order.email.includes('@')) {
-      try {
-        await transporter.sendMail({
-          from: config.from,
-          to: order.email,
-          subject: `✅ Order Confirmed #${order.orderId} — Delhi Kolhu Wale`,
-          html: `
+    let adminSent = false;
+    let customerError: string | undefined;
+    let adminError: string | undefined;
+
+    const sendCustomerPromise =
+      order.email && order.email.includes('@')
+        ? transporter.sendMail({
+            from: config.from,
+            to: order.email.trim(),
+            replyTo: config.adminEmail || config.user,
+            subject: `✅ Order Confirmed #${order.orderId} — Delhi Kolhu Wale`,
+            html: `
             <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #FFF9ED; border: 1px solid #E8D5B5; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(90, 23, 29, 0.08);">
               <div style="background: #5A171D; padding: 24px; text-align: center; color: #FFE2A0;">
                 <h1 style="margin: 0; font-size: 26px; font-family: Georgia, serif; letter-spacing: 0.05em;">DELHI KOLHU WALE</h1>
@@ -136,9 +177,9 @@ export async function sendOrderEmails(order: OrderEmailData): Promise<{ customer
                 <div style="background: #FAF0DC; border: 1px solid #E8D5B5; border-radius: 12px; padding: 16px; font-size: 13px; color: #4A2916;">
                   <h4 style="margin: 0 0 8px; color: #5A171D;">Delivery Address:</h4>
                   <p style="margin: 0; line-height: 1.6;">
-                    <strong>${order.customerName}</strong><br />
-                    ${order.address}, ${order.city}, ${order.state} - ${order.pincode}<br />
-                    Phone: ${order.phone}
+                    <strong>${safeName}</strong><br />
+                    ${safeAddress}, ${safeCity}, ${safeState} - ${safePincode}<br />
+                    Phone: ${safePhone}
                   </p>
                 </div>
 
@@ -149,29 +190,24 @@ export async function sendOrderEmails(order: OrderEmailData): Promise<{ customer
               </div>
             </div>
           `,
-        });
-        customerSent = true;
-      } catch (err) {
-        console.error('Customer confirmation email failed:', err);
-      }
-    }
+          })
+        : Promise.resolve(null);
 
-    // 2. Admin Alert Email (Store Owner)
-    let adminSent = false;
     const adminRecipient = config.adminEmail;
-    if (adminRecipient) {
-      try {
-        await transporter.sendMail({
+    const sendAdminPromise = adminRecipient
+      ? transporter.sendMail({
           from: config.from,
           to: adminRecipient,
+          replyTo: order.email && order.email.includes('@') ? order.email.trim() : undefined,
           subject: `🔔 NEW ORDER #${order.orderId} — ₹${order.total} from ${order.customerName}`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 20px; background: #FFF8E7; border: 2px solid #5A171D; border-radius: 12px;">
               <h2 style="color: #5A171D; margin-top: 0;">New DKW Store Order Placed!</h2>
-              <p><strong>Order ID:</strong> ${order.orderId}</p>
-              <p><strong>Customer:</strong> ${order.customerName} (<a href="tel:${order.phone}">${order.phone}</a>)</p>
-              <p><strong>Delivery Address:</strong> ${order.address}, ${order.city} - ${order.pincode}</p>
-              <p><strong>Total Amount:</strong> <span style="font-size: 18px; color: #2E7D32; font-weight: bold;">₹${order.total}</span> (${order.paymentMethod})</p>
+              <p><strong>Order ID:</strong> ${safeOrderId}</p>
+              <p><strong>Customer:</strong> ${safeName} (<a href="tel:${safePhone}">${safePhone}</a>)</p>
+              ${order.email ? `<p><strong>Email:</strong> ${safeEmail}</p>` : ''}
+              <p><strong>Delivery Address:</strong> ${safeAddress}, ${safeCity} - ${safePincode}</p>
+              <p><strong>Total Amount:</strong> <span style="font-size: 18px; color: #2E7D32; font-weight: bold;">₹${Number(order.total)}</span> (${safePayment})</p>
               
               <h3>Items:</h3>
               <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
@@ -185,14 +221,37 @@ export async function sendOrderEmails(order: OrderEmailData): Promise<{ customer
               </div>
             </div>
           `,
-        });
-        adminSent = true;
-      } catch (err) {
-        console.error('Admin order alert email failed:', err);
+        })
+      : Promise.resolve(null);
+
+    const [customerResult, adminResult] = await Promise.allSettled([sendCustomerPromise, sendAdminPromise]);
+
+    if (order.email && order.email.includes('@')) {
+      if (customerResult.status === 'fulfilled') {
+        customerSent = true;
+      } else {
+        customerError =
+          customerResult.reason instanceof Error ? customerResult.reason.message : String(customerResult.reason);
+        console.error('Customer confirmation email failed:', customerError);
       }
     }
 
-    return { customerSent, adminSent };
+    if (adminRecipient) {
+      if (adminResult.status === 'fulfilled') {
+        adminSent = true;
+      } else {
+        adminError =
+          adminResult.reason instanceof Error ? adminResult.reason.message : String(adminResult.reason);
+        console.error('Admin order alert email failed:', adminError);
+      }
+    }
+
+    return {
+      customerSent,
+      adminSent,
+      ...(customerError ? { customerError } : {}),
+      ...(adminError ? { adminError } : {}),
+    };
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error('Error sending order emails:', msg);

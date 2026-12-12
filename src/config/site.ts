@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     phoneRaw: '+919599207645',
     whatsapp: '+91 9599207645',
     whatsappRaw: '919599207645',
-    email: 'care@delhikolhuwale.com',
+    email: 'delhikolhuwale@gmail.com',
     hours: '9:00 AM – 11:00 PM',
     days: 'Monday – Sunday (All 7 Days Open)',
   },

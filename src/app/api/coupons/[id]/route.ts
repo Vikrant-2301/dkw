@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCouponsCollection } from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,9 @@ export async function PUT(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const { id } = await context.params;
     const body = await req.json();
@@ -53,6 +57,9 @@ export async function DELETE(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const authError = requireAdmin(req);
+  if (authError) return authError;
+
   try {
     const { id } = await context.params;
     const couponsCol = await getCouponsCollection();

@@ -38,6 +38,7 @@ interface FinalOrderSnapshot {
   discount: number;
   total: number;
   paymentMethod: string;
+  emailSent?: boolean;
   items: Array<{
     id: string;
     name: string;
@@ -165,6 +166,7 @@ export default function CheckoutPage() {
         name: formData.name.trim(),
         phone: formData.phone.trim(),
         email: formData.email.trim(),
+        emailSent: Boolean(data.emailStatus?.customerSent),
         address: formData.address.trim(),
         city: formData.city.trim(),
         state: formData.state.trim(),
@@ -198,7 +200,96 @@ export default function CheckoutPage() {
   /* ───────── SUCCESS / RECEIPT ───────── */
   if (completedOrder) {
     return (
-      <div className="bg-[#FFF4F2] px-3 py-10 sm:px-6 sm:py-16 animate-fadeIn">
+      <>
+        {/* Formal Print-Only Order Receipt */}
+        <div className="hidden print:block bg-white text-black p-6 max-w-2xl mx-auto font-sans">
+          <div className="border-b-2 border-stone-900 pb-4 mb-5 flex items-start justify-between gap-4">
+            <div>
+              <h1 className="font-serif text-2xl font-black tracking-wide text-stone-900">DELHI KOLHU WALE (DKW)</h1>
+              <p className="text-xs font-semibold text-stone-700 mt-0.5">{SITE_CONFIG.hindiTagline}</p>
+              <p className="text-xs text-stone-600 mt-1">{SITE_CONFIG.address.full}</p>
+              <p className="text-xs text-stone-600">Phone: {SITE_CONFIG.contact.phone} · Email: {SITE_CONFIG.contact.email}</p>
+            </div>
+            <div className="text-right shrink-0">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-stone-500">Order Receipt</p>
+              <p className="font-mono text-lg font-black text-stone-900">#{completedOrder.orderId}</p>
+              <p className="text-xs text-stone-600 mt-0.5">{completedOrder.orderDate}</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 border-b border-stone-300 pb-4 mb-4 text-xs">
+            <div>
+              <p className="font-bold uppercase tracking-wider text-stone-500 mb-1">Billed &amp; Delivered To</p>
+              <p className="font-bold text-stone-900 text-sm">{completedOrder.name}</p>
+              <p className="text-stone-700">Phone: {completedOrder.phone}</p>
+              {completedOrder.email && <p className="text-stone-700">Email: {completedOrder.email}</p>}
+              <p className="text-stone-700 mt-1">
+                {completedOrder.address}, {completedOrder.city}, {completedOrder.state} - {completedOrder.pincode}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="font-bold uppercase tracking-wider text-stone-500 mb-1">Payment Method</p>
+              <p className="font-bold text-stone-900 uppercase">{completedOrder.paymentMethod}</p>
+              {completedOrder.notes && (
+                <p className="text-stone-600 mt-2">
+                  <span className="font-semibold">Note:</span> {completedOrder.notes}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <table className="w-full border-collapse text-xs mb-4">
+            <thead>
+              <tr className="border-b-2 border-stone-800 text-left uppercase tracking-wider text-stone-600">
+                <th className="py-2">Item</th>
+                <th className="py-2 text-center">Size</th>
+                <th className="py-2 text-center">Qty</th>
+                <th className="py-2 text-right">Rate</th>
+                <th className="py-2 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {completedOrder.items.map((it, idx) => (
+                <tr key={idx} className="border-b border-stone-200">
+                  <td className="py-2 font-semibold text-stone-900">{it.name}</td>
+                  <td className="py-2 text-center text-stone-700">{it.size}</td>
+                  <td className="py-2 text-center text-stone-700">{it.quantity}</td>
+                  <td className="py-2 text-right text-stone-700">₹{it.price}</td>
+                  <td className="py-2 text-right font-bold text-stone-900">₹{it.price * it.quantity}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div className="ml-auto w-64 space-y-1.5 text-xs">
+            <div className="flex justify-between text-stone-700">
+              <span>Subtotal</span>
+              <span>₹{completedOrder.subtotal}</span>
+            </div>
+            {completedOrder.discount > 0 && (
+              <div className="flex justify-between text-stone-700">
+                <span>Discount</span>
+                <span>-₹{completedOrder.discount}</span>
+              </div>
+            )}
+            <div className="flex justify-between text-stone-700">
+              <span>Shipping</span>
+              <span>{completedOrder.shippingFee === 0 ? 'FREE' : `₹${completedOrder.shippingFee}`}</span>
+            </div>
+            <div className="flex justify-between border-t-2 border-stone-900 pt-2 text-base font-black text-stone-900">
+              <span>Total Payable</span>
+              <span>₹{completedOrder.total}</span>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-dashed border-stone-300 pt-4 text-center text-[11px] text-stone-600">
+            <p className="font-bold text-stone-800">Thank you for choosing Delhi Kolhu Wale — 100% Pure Cold-Pressed Oils &amp; Bilona Ghee</p>
+            <p className="mt-0.5">Questions? Call {SITE_CONFIG.contact.phone} or email {SITE_CONFIG.contact.email}</p>
+          </div>
+        </div>
+
+        {/* Screen Confirmation View */}
+        <div className="no-print bg-[#FFF4F2] px-3 py-10 sm:px-6 sm:py-16 animate-fadeIn">
         <div className="mx-auto max-w-3xl overflow-hidden rounded-[2rem] border-2 border-[#5A0A10] bg-white shadow-[8px_8px_0_#FFC72C]">
           <div className="bg-[radial-gradient(ellipse_at_top,#9b1420_0%,#5a0a10_70%)] px-5 py-8 text-center text-white sm:px-10 sm:py-10">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#FFC72C] text-[#5A0A10]">
@@ -215,6 +306,13 @@ export default function CheckoutPage() {
               received by our Delhi Kolhu Wale store. We will contact you shortly to confirm and dispatch
               your fresh bottles.
             </p>
+            {completedOrder.email && (
+              <p className="mx-auto mt-2 inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-semibold text-[#FFC72C]">
+                {completedOrder.emailSent
+                  ? `Confirmation email sent to ${completedOrder.email}`
+                  : `Order recorded for ${completedOrder.email}`}
+              </p>
+            )}
           </div>
 
           <div className="space-y-5 p-5 text-sm sm:p-8">
@@ -310,6 +408,7 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -412,11 +511,13 @@ export default function CheckoutPage() {
 
               <div>
                 <label htmlFor="co-email" className={labelCls}>
-                  Email <span className="font-medium normal-case tracking-normal text-stone-400">(optional, for invoice)</span>
+                  Email <span className="text-[#C8102E]">*</span>{' '}
+                  <span className="font-medium normal-case tracking-normal text-stone-400">(for order confirmation &amp; receipt)</span>
                 </label>
                 <input
                   id="co-email"
                   type="email"
+                  required
                   placeholder="john@example.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
