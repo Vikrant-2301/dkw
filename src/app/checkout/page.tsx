@@ -289,25 +289,25 @@ export default function CheckoutPage() {
         </div>
 
         {/* Screen Confirmation View */}
-        <div className="no-print bg-[#FFF4F2] px-3 py-10 sm:px-6 sm:py-16 animate-fadeIn">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-[2rem] border-2 border-[#5A0A10] bg-white shadow-[8px_8px_0_#FFC72C]">
-          <div className="bg-[radial-gradient(ellipse_at_top,#9b1420_0%,#5a0a10_70%)] px-5 py-8 text-center text-white sm:px-10 sm:py-10">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#FFC72C] text-[#5A0A10]">
-              <FiCheckCircle className="h-9 w-9" />
+        <div className="no-print overflow-x-hidden bg-[#FFF4F2] px-3 py-6 sm:px-6 sm:py-14 animate-fadeIn">
+        <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border-2 border-[#5A0A10] bg-white shadow-[4px_4px_0_#FFC72C] sm:rounded-[2rem] sm:shadow-[8px_8px_0_#FFC72C]">
+          <div className="bg-[radial-gradient(ellipse_at_top,#9b1420_0%,#5a0a10_70%)] px-4 py-7 text-center text-white sm:px-10 sm:py-10">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#FFC72C] text-[#5A0A10] sm:h-16 sm:w-16">
+              <FiCheckCircle className="h-8 w-8 sm:h-9 sm:w-9" />
             </span>
-            <div className="mt-4">
+            <div className="mt-4 flex justify-center">
               <Eyebrow dark>Order confirmed · queued for delivery</Eyebrow>
             </div>
-            <h1 className="mt-3 font-serif text-2xl font-black leading-tight sm:text-4xl">
+            <h1 className="mt-3 font-serif text-xl font-black leading-tight sm:text-3xl md:text-4xl">
               शुद्धता पर विश्वास के लिए धन्यवाद!
             </h1>
-            <p className="mx-auto mt-3 max-w-lg text-sm text-white/80">
+            <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm">
               Your order <strong className="text-[#FFC72C]">#{completedOrder.orderId}</strong> has been
               received by our Delhi Kolhu Wale store. We will contact you shortly to confirm and dispatch
               your fresh bottles.
             </p>
             {completedOrder.email && (
-              <p className="mx-auto mt-2 inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-semibold text-[#FFC72C]">
+              <p className="mx-auto mt-3 inline-block max-w-full break-all rounded-2xl bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-[#FFC72C] sm:rounded-full sm:px-4 sm:text-xs">
                 {completedOrder.emailSent
                   ? `Confirmation email sent to ${completedOrder.email}`
                   : `Order recorded for ${completedOrder.email}`}
@@ -315,9 +315,9 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="space-y-5 p-5 text-sm sm:p-8">
+          <div className="space-y-5 p-4 text-sm sm:p-8">
             {/* receipt */}
-            <div className="space-y-3 rounded-3xl bg-[#FFF4F2] p-5">
+            <div className="space-y-3 rounded-2xl bg-[#FFF4F2] p-4 sm:rounded-3xl sm:p-5">
               {[
                 ['Order ID', <span key="id" className="font-mono text-base font-extrabold text-[#C8102E]">{completedOrder.orderId}</span>],
                 ['Date & time', completedOrder.orderDate],
@@ -332,16 +332,16 @@ export default function CheckoutPage() {
                   key={i}
                   className="flex flex-col gap-0.5 border-b border-dashed border-stone-300 pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
                 >
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-stone-500">{k}</span>
-                  <span className="font-semibold text-stone-900 sm:max-w-xs sm:text-right break-words">{v}</span>
+                  <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-stone-500 sm:text-[11px]">{k}</span>
+                  <span className="min-w-0 break-words text-xs font-semibold text-stone-900 sm:max-w-md sm:text-right sm:text-sm">{v}</span>
                 </div>
               ))}
 
               <div className="space-y-2 border-b border-dashed border-stone-300 pb-3">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-stone-500">Ordered products</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 sm:text-[11px]">Ordered products</p>
                 {completedOrder.items.map((it, idx) => (
-                  <div key={idx} className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                    <span className="font-medium text-stone-900">
+                  <div key={idx} className="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                    <span className="min-w-0 break-words font-medium text-stone-900">
                       {it.name} <span className="text-stone-500">({it.size})</span> &times; {it.quantity}
                     </span>
                     <span className="shrink-0 font-bold text-[#5A0A10]">₹{it.price * it.quantity}</span>
@@ -366,34 +366,34 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex items-baseline justify-between border-t-2 border-[#5A0A10] pt-3">
                   <span className="font-bold text-[#5A0A10]">Total payable</span>
-                  <span className="font-serif text-3xl font-black text-[#C8102E]">₹{completedOrder.total}</span>
+                  <span className="font-serif text-2xl font-black text-[#C8102E] sm:text-3xl">₹{completedOrder.total}</span>
                 </div>
               </div>
             </div>
 
             {/* actions */}
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:flex md:flex-row">
               <a
                 href={`https://wa.me/${SITE_CONFIG.contact.whatsappRaw}?text=${encodeURIComponent(
                   `Hello Delhi Kolhu Wale, I placed order #${completedOrder.orderId} for ₹${completedOrder.total}. Please share confirmation update.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-green-600 px-6 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-green-700"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-green-700 sm:col-span-2 md:flex-1"
               >
-                <FaWhatsapp className="text-lg" /> WhatsApp support
+                <FaWhatsapp className="text-lg shrink-0" /> WhatsApp support
               </a>
               <Link
                 href={`/track?id=${completedOrder.orderId}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8102E] px-6 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-[#5A0A10]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8102E] px-5 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white transition hover:bg-[#5A0A10]"
               >
-                <FiTruck /> Track order
+                <FiTruck className="shrink-0" /> Track order
               </Link>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5A0A10] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-[#5A0A10] transition hover:bg-[#5A0A10] hover:text-white cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5A0A10] px-5 py-3.5 text-xs font-bold uppercase tracking-widest text-[#5A0A10] transition hover:bg-[#5A0A10] hover:text-white cursor-pointer"
               >
-                <FiPrinter /> Print
+                <FiPrinter className="shrink-0" /> Print
               </button>
             </div>
 
